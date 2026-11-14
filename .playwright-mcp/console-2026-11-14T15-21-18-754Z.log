@@ -1,0 +1,3 @@
+[  298091ms] [WARNING] AdSense head tag doesn't support data-nscript attribute. @ https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9870463298829321:228
+[  318009ms] [WARNING] AdSense head tag doesn't support data-nscript attribute. @ https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9870463298829321:228
+[  319687ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_CLOSED @ https://odr.mookie1.com/t/v2/sync?tagid=V2_4530&src.visitorid=CAESENJRsE29027sxpfe5k7br18&google_cver=1&google_push=AdBflipByr1jh_YBjBXIaDkvL5HnkPpurianMEiN-PK_8c3Czm-5dowIf3gBG3X-rYTMWFJbudF5Zj-vSD8Tt5847W6Ci1A1Ron2C3OP299EzcMvZ_OS795_zVVG-HRh0OO_UrVS3vC2ySqmoqpJ444ZzNU0kA:1

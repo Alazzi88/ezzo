@@ -1,0 +1,97 @@
+[    5064ms] [ERROR] Executing inline event handler violates the following Content Security Policy directive 'script-src 'nonce-ylviAQDzOJx1syQ0dafSmw' 'strict-dynamic' 'report-sample' 'unsafe-eval' 'unsafe-inline' https: http:'. Note that 'unsafe-inline' is ignored if either a hash or nonce value is present in the source list. The action has been blocked. @ https://www.google.com/search?q=vercel&oq=vercel&gs_lcrp=EgZjaHJvbWUqDQgAEAAY4wIYsQMYgAQyDQgAEAAY4wIYsQMYgAQyEAgBEC4YxwEYsQMY0QMYgAQyBwgCEAAYgAQyBwgDEAAYgAQyBwgEEAAYgAQyBwgFEAAYgAQyBwgGEAAYgAQyBwgHEAAYgAQyBwgIEAAYgATSAQgzNzk0ajBqN6gCALACAA&sourceid=chrome&source=chrome.ob&ie=UTF-8&sei=sX34at7qCNjakdUP-t_a2AU:1
+[    7369ms] [LOG] %c
+▲
+
+ _____ _              _                    _   _             __
+|_   _| |__   ___    / \   __ _  ___ _ __ | |_(_) ___       / /
+  | | | '_ \ / _ \  / _ \ / _` |/ _ \ '_ \| __| |/ __|     / /
+  | | | | | |  __/ / ___ \ (_| |  __/ | | | |_| | (__     /_/
+  |_| |_| |_|\___|/_/   \_\__, |\___|_| |_|\__|_|\___|    (_)
+                           |___/
+ ___        __               _                   _                 _
+|_ _|_ __  / _|_ __ __ _ ___| |_ _ __ _   _  ___| |_ _   _ _ __ ___
+ | || '_ \| |_| '__/ _` / __| __| '__| | | |/ __| __| | | | '__/ _ \
+ | || | | |  _| | | (_| \__ \ |_| |  | |_| | (__| |_| |_| | | |  __/
+|___|_| |_|_| |_|  \__,_|___/\__|_|   \__,_|\___|\__|\__,_|_|  \___|
+  
+
+Hello!
+
+- Open Source https://vercel.com/oss
+- Careers https://vercel.com/careers
+- Status https://www.vercel-status.com
+
+ font-family: "Geist Mono", monospace; white-space: pre; line-height: 1; @ https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/283391-918qvv.js:79
+[    7755ms] [WARNING] Deprecated API for given entry type. @ https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/3x670y133bqg6.js:19
+[    8030ms] [ERROR] Failed to load resource: the server responded with a status of 403 () @ https://vercel.com/api/jwt:1
+[   10417ms] [LOG] %c
+▲
+
+__  __                                     _            __
+\ \/ /___  __  __   _________ _____       (_)_  _______/ /_
+ \  / __ \/ / / /  / ___/ __ `/ __ \     / / / / / ___/ __/
+ / / /_/ / /_/ /  / /__/ /_/ / / / /    / / /_/ (__  ) /_
+/_/\____/\__,_/   \___/\__,_/_/ /_/  __/ /\__,_/____/\__/
+         __    _          __  __    /___/
+   _____/ /_  (_)___     / /_/ /_  (_)___  ____ ______
+  / ___/ __ \/ / __ \   / __/ __ \/ / __ \/ __ `/ ___/
+ (__  ) / / / / /_/ /  / /_/ / / / / / / / /_/ (__  )
+/____/_/ /_/_/ .___/   \__/_/ /_/_/_/ /_/\__, /____/
+            /_/                         /____/
+  
+
+Hello!
+
+- Open Source https://vercel.com/oss
+- Careers https://vercel.com/careers
+- Status https://www.vercel-status.com
+
+ font-family: "Geist Mono", monospace; white-space: pre; line-height: 1; @ https://vercel.com/_next/static/immutable/chunks/38-4uy5dnrhdn.js:79
+[   10922ms] [WARNING] Deprecated API for given entry type. @ https://vercel.com/_next/static/immutable/chunks/0br8y4imc6tj6.js:19
+[   11199ms] [ERROR] Failed to load resource: the server responded with a status of 403 () @ https://vercel.com/api/jwt:1
+[   11469ms] [WARNING] [GSI_LOGGER]: Your client application uses one of the Google One Tap prompt UI status methods that may stop functioning when FedCM becomes mandatory. Refer to the migration guide to update your code accordingly and opt-in to FedCM to test your changes. Learn more: https://developers.google.com/identity/gsi/web/guides/fedcm-migration?s=dc#display_moment and https://developers.google.com/identity/gsi/web/guides/fedcm-migration?s=dc#skipped_moment @ https://vercel.com/_next/static/immutable/chunks/0br8y4imc6tj6.js:17
+[   11682ms] [ERROR] Not signed in with the identity provider. @ https://vercel.com/login:1
+[   13548ms] [ERROR] [GSI_LOGGER]: FedCM get() rejects with AbortError: signal is aborted without reason @ https://vercel.com/_next/static/immutable/chunks/3lnxjz454cznh.js:9
+[   13691ms] [ERROR] Failed to load resource: the server responded with a status of 429 () @ https://o205439.ingest.sentry.io/api/1323670/envelope/?sentry_key=d00780d432ac4ccf882f60dd02062e14&sentry_version=7&sentry_client=sentry.javascript.browser%2F7.111.0:1
+[   15215ms] [VERBOSE] [DOM] Password field is not contained in a form: (More info: https://goo.gl/9p2vKq) %o @ https://accounts.google.com/v3/signin/identifier?opparams=%253F&dsh=S1312391684%3A1794670011108736&client_id=258013614557-nema0dumfbottebi6to7aqi85qot9pvs.apps.googleusercontent.com&o2v=2&redirect_uri=https%3A%2F%2Fvercel.com%2Fapi%2Fregistration%2Fgoogle%2Fcallback&response_type=code&scope=openid+profile+email&service=lso&state=5f57e977e41f3ba09c7c5a31d5356b0ae7b898f093f4f166513110cf6755106d5ccd66750df08fd6963deb5f04531f975506ea095f7c416c588c39a6ad0c2eabb910bb918ac816201c18cabb576469ed5902af597ffbacdb64370273a6519f6c0bb9996124c01bd2168bf780a49860266232c92e5a7cd59e65adab7292c5dedafa22f2637633a1e374a46d6f64737464ee7c10215d4a8fe089bb7894cc2e1e4312af09c7e7473506d7e7f09c74be784cfe1c9eaf2934882af6e2d0a9d102fc6b32fd60de9cbfd390c373d4aee62c1f971d8cb818f356efc3a8cc473c47892331803c53026dd5efc67667c2c8838c2ee79ccb90132ad91f7192922a777dcb911d0a51f66df34342518d21f8946659a176a841cd3f32af57068fad4db2d11841e48bc654dac7f9b82dc1efa8c1321b74e3c397389a9edcf6fe0a374e33a99369754e431266b67aea5ca0de08c3e19e865d6f175079570dd4&flowName=GeneralOAuthFlow&continue=https%3A%2F%2Faccounts.google.com%2Fsignin%2Foauth%2Fv3%2Fconsent%3Fauthuser%3Dunknown%26part%3DAJi8hANllDdQJ9ebjG2iOw9x4zg6Xx7DBF3rzG-QwHPRGcMxJMlSedVkZ17WpcLWQFjLWeU37_LKw-jwQspsu95kBTx9QCwmK7xugcQeBbE1Gmhuf4cEuaRIxj-E29uE74ZrvFdNI2QuCF875utKzEZDEUJHVwMjv4BYKm1sHSXX2SbqgErB7tO7TTWMJbfPV_v6X_OiheJZBZmiB8dvS3Gr3J35ZDRJOZzdrUJyOOd-eS0GX8rvRfgmrr_zdXu_hvdS11B1RtRFeAOf_rExdgEzmoLDU8nYLKO5Ad3Nx4bVTjC1v6RR8fLxfH8IWZ_hQcwPNLNcLO9QH9J1fjW6MQ3mOC4thXOhgV6Gwy83AqZi4JzTLAJZqm4lqXwRLLAf803HqCoKcIKkpV91ENAhnKZ8bAKe1pUYpB1XLHGuSrCrSBJwa97cNuGT5GNO5W3riwzdz2zIJ_XW1hHexsXCY26YtB9Gc-VXzA%26flowName%3DGeneralOAuthFlow%26as%3DS1312391684%253A1794670011108736%26client_id%3D258013614557-nema0dumfbottebi6to7aqi85qot9pvs.apps.googleusercontent.com%26requestPath%3D%252Fsignin%252Foauth%252Fv3%252Fconsent%23&app_domain=https%3A%2F%2Fvercel.com&rart=ANgoxcfhukKpkJfU-v5Gwovyx8VkXac4EZlc6CMY2P92R62Rj_9y67Bf9J6U5Lq7ylIGRUT1U71T9B0gGz-c1iOsPMBJaaXctMnQ7NNDUS7UjpmlxZIj-Cc:1
+[   15218ms] [LOG] %c%s color: red; background: yellow; font-size: 24px; WARNING! @ https://www.gstatic.com/_/mss/boq-identity/_/js/k=boq-identity.AccountsSignInUi.en_US.bLkkMl_1uRU.es5.O/am=D_wgBAAAAAAc4UkAAIgAoL8BAAQI1oB7LYAJEDIAAAAAAAAAAMBlAACyCCA/d=1/excm=_b,_tp,identifierview/ed=1/dg=0/wt=2/ujg=1/rs=AOaEmlFkzHZD-wHoW7q_47UolfpT_rE0Gw/dti=1/m=_b,_tp:615
+[   15218ms] [LOG] %c%s font-size: 18px; Using this console may allow attackers to impersonate you and steal your information using an attack called Self-XSS.
+Do not enter or paste code that you do not understand. @ https://www.gstatic.com/_/mss/boq-identity/_/js/k=boq-identity.AccountsSignInUi.en_US.bLkkMl_1uRU.es5.O/am=D_wgBAAAAAAc4UkAAIgAoL8BAAQI1oB7LYAJEDIAAAAAAAAAAMBlAACyCCA/d=1/excm=_b,_tp,identifierview/ed=1/dg=0/wt=2/ujg=1/rs=AOaEmlFkzHZD-wHoW7q_47UolfpT_rE0Gw/dti=1/m=_b,_tp:615
+[   33319ms] [VERBOSE] [DOM] Password field is not contained in a form: (More info: https://goo.gl/9p2vKq) %o @ https://accounts.google.com/v3/signin/challenge/pwd?TL=AAxq8ntvjbFTPUwRpUnxdqdbl_4joBk2LoKN4fTk77Rqv62fL4sOQ-A3wwQj5MGk&app_domain=https%3A%2F%2Fvercel.com&checkConnection=youtube%3A695&checkedDomains=youtube&cid=2&client_id=258013614557-nema0dumfbottebi6to7aqi85qot9pvs.apps.googleusercontent.com&continue=https%3A%2F%2Faccounts.google.com%2Fsignin%2Foauth%2Fv3%2Fconsent%3Fauthuser%3Dunknown%26part%3DAJi8hANllDdQJ9ebjG2iOw9x4zg6Xx7DBF3rzG-QwHPRGcMxJMlSedVkZ17WpcLWQFjLWeU37_LKw-jwQspsu95kBTx9QCwmK7xugcQeBbE1Gmhuf4cEuaRIxj-E29uE74ZrvFdNI2QuCF875utKzEZDEUJHVwMjv4BYKm1sHSXX2SbqgErB7tO7TTWMJbfPV_v6X_OiheJZBZmiB8dvS3Gr3J35ZDRJOZzdrUJyOOd-eS0GX8rvRfgmrr_zdXu_hvdS11B1RtRFeAOf_rExdgEzmoLDU8nYLKO5Ad3Nx4bVTjC1v6RR8fLxfH8IWZ_hQcwPNLNcLO9QH9J1fjW6MQ3mOC4thXOhgV6Gwy83AqZi4JzTLAJZqm4lqXwRLLAf803HqCoKcIKkpV91ENAhnKZ8bAKe1pUYpB1XLHGuSrCrSBJwa97cNuGT5GNO5W3riwzdz2zIJ_XW1hHexsXCY26YtB9Gc-VXzA%26flowName%3DGeneralOAuthFlow%26as%3DS1312391684%253A1794670011108736%26client_id%3D258013614557-nema0dumfbottebi6to7aqi85qot9pvs.apps.googleusercontent.com%26requestPath%3D%252Fsignin%252Foauth%252Fv3%252Fconsent%23&dsh=S1312391684%3A1794670011108736&flowName=GeneralOAuthFlow&o2v=2&opparams=%253F&pstMsg=1&rart=ANgoxcfhukKpkJfU-v5Gwovyx8VkXac4EZlc6CMY2P92R62Rj_9y67Bf9J6U5Lq7ylIGRUT1U71T9B0gGz-c1iOsPMBJaaXctMnQ7NNDUS7UjpmlxZIj-Cc&redirect_uri=https%3A%2F%2Fvercel.com%2Fapi%2Fregistration%2Fgoogle%2Fcallback&response_type=code&scope=openid%20profile%20email&service=lso&state=5f57e977e41f3ba09c7c5a31d5356b0ae7b898f093f4f166513110cf6755106d5ccd66750df08fd6963deb5f04531f975506ea095f7c416c588c39a6ad0c2eabb910bb918ac816201c18cabb576469ed5902af597ffbacdb64370273a6519f6c0bb9996124c01bd2168bf780a49860266232c92e5a7cd59e65adab7292c5dedafa22f2637633a1e374a46d6f64737464ee7c10215d4a8fe089bb7894cc2e1e4312af09c7e7473506d7e7f09c74be784cfe1c9eaf2934882af6e2d0a9d102fc6b32fd60de9cbfd390c373d4aee62c1f971d8cb818f356efc3a8cc473c47892331803c53026dd5efc67667c2c8838c2ee79ccb90132ad91f7192922a777dcb911d0a51f66df34342518d21f8946659a176a841cd3f32af57068fad4db2d11841e48bc654dac7f9b82dc1efa8c1321b74e3c397389a9edcf6fe0a374e33a99369754e431266b67aea5ca0de08c3e19e865d6f175079570dd4:1
+[   73313ms] [LOG] %c
+▲
+
+    ____                               _ __
+   / __ \________  ____ _____ ___     (_) /_
+  / / / / ___/ _ \/ __ `/ __ `__ \   / / __/
+ / /_/ / /  /  __/ /_/ / / / / / /  / / /__
+/_____/_/   \___/\__,_/_/ /_/ /_/  /_/\__( )
+   _____ __    _          _ __           |/
+  / ___// /_  (_)___     (_) /_
+  \__ \/ __ \/ / __ \   / / __/
+ ___/ / / / / / /_/ /  / / /_
+/____/_/ /_/_/ .___/  /_/\__/
+            /_/
+  
+
+Hello!
+
+- Open Source https://vercel.com/oss
+- Careers https://vercel.com/careers
+- Status https://www.vercel-status.com
+
+ font-family: "Geist Mono", monospace; white-space: pre; line-height: 1; @ https://vercel.com/_next/static/immutable/chunks/38-4uy5dnrhdn.js:79
+[   75321ms] [ERROR] Failed to load resource: the server responded with a status of 400 () @ https://vercel.com/e62b3a9e28ed8bca/event:1
+[   75331ms] [ERROR] Failed to load resource: the server responded with a status of 400 () @ https://vercel.com/e62b3a9e28ed8bca/event:1
+[   75411ms] [WARNING] Deprecated API for given entry type. @ https://vercel.com/_next/static/immutable/chunks/0br8y4imc6tj6.js:19
+[   80175ms] [ERROR] Failed to load resource: the server responded with a status of 415 () @ https://vercel.com/api/user/mfa-configuration/setup-skipped:1
+[   81798ms] [ERROR] Failed to load resource: the server responded with a status of 400 () @ https://vercel.com/e62b3a9e28ed8bca/event:1
+[   92315ms] [ERROR] Failed to load resource: the server responded with a status of 400 () @ https://vercel.com/e62b3a9e28ed8bca/event:1
+[   94201ms] [ERROR] Failed to load resource: the server responded with a status of 400 () @ https://vercel.com/e62b3a9e28ed8bca/event:1
+[  100704ms] [WARNING] The resource https://vercel.com/_next/static/immutable/chunks/2kgrko0iz80dy.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ https://vercel.com/yahyas-projects-0cd0ecaa/ezzo/deployments:1
+[  100704ms] [WARNING] The resource https://vercel.com/_next/static/immutable/chunks/0alwwayyf2lhy.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ https://vercel.com/yahyas-projects-0cd0ecaa/ezzo/deployments:1
+[  100704ms] [WARNING] The resource https://vercel.com/_next/static/immutable/chunks/0bi6m_y01oo61.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ https://vercel.com/yahyas-projects-0cd0ecaa/ezzo/deployments:1
+[  100704ms] [WARNING] The resource https://vercel.com/_next/static/immutable/chunks/2auu4bhcsy3ul.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ https://vercel.com/yahyas-projects-0cd0ecaa/ezzo/deployments:1
+[  100704ms] [WARNING] The resource https://vercel.com/_next/static/immutable/chunks/07a2cj_4re99u.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ https://vercel.com/yahyas-projects-0cd0ecaa/ezzo/deployments:1
+[  100705ms] [WARNING] The resource https://vercel.com/_next/static/immutable/chunks/0ufugx6-98l3p.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ https://vercel.com/yahyas-projects-0cd0ecaa/ezzo/deployments:1
+[  100705ms] [WARNING] The resource https://vercel.com/_next/static/immutable/chunks/01z4yop0-jhwr.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ https://vercel.com/yahyas-projects-0cd0ecaa/ezzo/deployments:1

@@ -41,9 +41,13 @@ function NewsCardLarge({ article }: { article: Article }) {
             unoptimized
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center">
-            <span className="text-4xl opacity-20">📰</span>
-          </div>
+          <Image
+            src="/img/pro/news_placeholder.webp"
+            alt=""
+            fill
+            sizes="(max-width: 768px) 100vw, 50vw"
+            className="object-cover"
+          />
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
         <div className="absolute top-3 right-3">
@@ -92,7 +96,7 @@ function NewsCardSmall({ article }: { article: Article }) {
             unoptimized
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center text-xl opacity-20">📰</div>
+          <Image src="/img/pro/news_placeholder.webp" alt="" fill sizes="56px" className="object-cover" />
         )}
       </div>
 

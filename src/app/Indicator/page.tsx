@@ -1,3 +1,4 @@
+import PageBanner from '@/components/PageBanner';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import FAQs from '@/components/FAQs';
@@ -211,6 +212,7 @@ const SHOW_TICKHUNTER = false;
 
 const Indicator: React.FC = () => (
   <div className="relative isolate pb-24 pt-28">
+    <PageBanner src="/img/pro/banner_indicator.webp" />
     <script
       type="application/ld+json"
       dangerouslySetInnerHTML={{ __html: JSON.stringify(STRATEGY_JSON_LD) }}

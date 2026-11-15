@@ -53,11 +53,11 @@ const PrivacyPolicy = () => {
         <div className="glass-panel overflow-hidden px-6 py-10 sm:px-10">
           <ScaleIn className="relative mb-10 h-48 overflow-hidden rounded-3xl border border-white/10 bg-black/60 sm:h-56">
             <Image
-              src="/img/trust.webp"
+              src="/img/pro/trust_shield.webp"
               alt="التزام Ezzo بحماية البيانات"
               fill
               loading="lazy"
-              className="object-cover"
+              className="object-contain object-center"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/30 to-transparent" />
             <div className="absolute bottom-4 right-4 rounded-full bg-black/60 px-3 py-1 text-[11px] font-semibold text-orange-100 backdrop-blur">

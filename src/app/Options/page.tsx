@@ -1,3 +1,4 @@
+import PageBanner from '@/components/PageBanner';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { FadeIn, ScaleIn, StaggerContainer, StaggerItem, HoverCard } from '@/components/animations/MotionComponents';
@@ -174,6 +175,7 @@ function FaqItem({ q, a }: { q: string; a: string }) {
 export default function OptionsPage() {
   return (
     <div className="relative isolate pb-16">
+      <PageBanner src="/img/pro/banner_options.webp" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(OPTIONS_JSON_LD) }} />
       {/* bg glow */}
       <div className="pointer-events-none absolute inset-0 -z-10 hidden sm:block">

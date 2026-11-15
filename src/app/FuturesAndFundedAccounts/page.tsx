@@ -1,3 +1,4 @@
+import PageBanner from '@/components/PageBanner';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { FadeIn, ScaleIn, StaggerContainer, StaggerItem } from '@/components/animations/MotionComponents';
@@ -39,6 +40,7 @@ const successTips = [
 export default function FuturesAndFundedAccountsPage() {
   return (
     <div className="relative isolate pb-16">
+      <PageBanner src="/img/pro/banner_futures.webp" />
       <div className="pointer-events-none absolute inset-0 -z-10 hidden sm:block">
         <div className="absolute -top-32 right-[20%] h-96 w-96 rounded-full bg-orange-500/20 blur-[130px]" />
         <div className="absolute top-1/2 left-[5%] h-72 w-72 rounded-full bg-amber-500/15 blur-[100px]" />

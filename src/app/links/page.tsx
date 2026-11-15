@@ -232,6 +232,16 @@ export default function LinksPage() {
         }}
       />
 
+      {/* Brand background art */}
+      <div
+        className="fixed inset-0 pointer-events-none opacity-60"
+        style={{
+          backgroundImage: "url(/img/pro/links_bg.webp)",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+        }}
+      />
+
       {/* Subtle grid */}
       <div
         className="fixed inset-0 pointer-events-none"

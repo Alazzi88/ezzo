@@ -1,5 +1,6 @@
 'use client';
 
+import PageBanner from '@/components/PageBanner';
 import { useForm, ValidationError } from '@formspree/react';
 import { FadeIn, ScaleIn } from '@/components/animations/MotionComponents';
 
@@ -32,6 +33,7 @@ export default function SupportPage() {
 
   return (
     <div className="relative isolate pb-24 pt-12">
+      <PageBanner src="/img/pro/banner_support.webp" />
       {/* Background glow */}
       <div className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute left-[20%] top-[-10%] h-96 w-96 rounded-full bg-orange-500/15 blur-[150px]" />

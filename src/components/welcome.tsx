@@ -245,7 +245,7 @@ const products: ProductCardProps[] = [
     linkText: 'استكشف الاستراتيجية',
   },
   {
-    img: '/img/bot.webp',
+    img: '/img/pro/spx_bot.webp',
     title: 'بوت خيارات EZZO SPX BOT',
     description: 'بوت متخصص في عقود خيارات SPX — يرسل إشارات CALL وPUT مع سعر الدخول وهدف الربح مباشرةً.',
     link: '/Options',
@@ -259,8 +259,8 @@ type ShowcaseImage = {
 };
 
 const SHOWCASE_IMAGES: ShowcaseImage[] = [
-  { src: '/img/trading1.webp', title: 'ابدأ ببناء استراتيجيتك بثقة' },
-  { src: '/img/trading3.webp', title: 'توازن بين التحليل والالتزام بالخطة' },
+  { src: '/img/pro/hero_command_center.webp', title: 'ابدأ ببناء استراتيجيتك بثقة' },
+  { src: '/img/pro/market_globe.webp', title: 'توازن بين التحليل والالتزام بالخطة' },
 ];
 
 const Welcome: React.FC = () => {
@@ -456,7 +456,7 @@ const Welcome: React.FC = () => {
             <div className="relative order-2 h-80 w-full overflow-hidden rounded-[1.75rem] border border-white/[0.08] bg-black/50 lg:order-1 shadow-[0_20px_50px_rgba(0,0,0,0.6)]">
               <Image
                 alt="ابدأ رحلتك"
-                src="/img/money.webp"
+                src="/img/pro/gold_capital.webp"
                 fill
                 loading="lazy"
                 className="object-cover transition-transform duration-[3000ms] ease-out hover:scale-[1.04]"

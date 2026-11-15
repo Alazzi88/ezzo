@@ -45,13 +45,13 @@ export const metadata: Metadata = {
     url: SITE,
     title: "Ezzo | استراتيجية ايزو وبوت EZZO SPX BOT",
     description: "استراتيجية ايزو للفيوتشر والحسابات الممولة، وبوت خيارات SPX بإشارات CALL وPUT مباشرة على تيليجرام.",
-    images: [{ url: "/img/logo.webp", width: 1200, height: 630, alt: "Ezzo Trading" }],
+    images: [{ url: "/img/pro/og_default.jpg", width: 1200, height: 630, alt: "Ezzo Trading" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Ezzo | استراتيجية ايزو وبوت EZZO SPX BOT",
     description: "استراتيجية ايزو للفيوتشر والحسابات الممولة وبوت خيارات SPX على تيليجرام.",
-    images: ["/img/logo.webp"],
+    images: ["/img/pro/og_default.jpg"],
   },
 };
 

@@ -5,6 +5,7 @@ import ScrollToTop from "@/components/ScrollToTop";
 import Header from "@/components/header";
 import { Providers } from "@/app/providers";
 import dynamic from "next/dynamic";
+import { usePathname } from "next/navigation";
 import ScriptLoader from "@/components/ScriptLoader";
 import LoadingScreen from "@/components/LoadingScreen";
 import CookieConsent from "@/components/CookieConsent";
@@ -17,6 +18,12 @@ import { LazyMotion, domMax, MotionConfig } from "framer-motion";
 const Footer = dynamic(() => import("@/components/Footer"), { ssr: false });
 
 export default function ClientShell({ children }: { children: React.ReactNode }) {
+  // Wasel pages stand alone: no store menu, footer, ads or tracking.
+  const pathname = usePathname();
+  if (pathname === "/wasel" || pathname.startsWith("/wasel/")) {
+    return <main className="min-h-screen text-gray-100">{children}</main>;
+  }
+
   return (
     <>
       <ScriptLoader />

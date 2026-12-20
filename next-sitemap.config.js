@@ -6,7 +6,7 @@ const config = {
   changefreq: 'weekly',
   priority: 0.6,
   trailingSlash: false,
-  exclude: ['/api/*'],
+  exclude: ['/api/*', '/wasel', '/wasel/*'],
   // Push the two money pages (strategy + bot) to the top of the crawl priority.
   transform: async (config, path) => {
     const priorities = { '/': 1.0, '/Indicator': 0.95, '/Options': 0.95, '/FuturesAndFundedAccounts': 0.8 };

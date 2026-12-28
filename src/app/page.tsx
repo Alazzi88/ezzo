@@ -4,7 +4,7 @@ import Welcome from "@/components/welcome";
 const SITE = "https://3zzo.com";
 
 export const metadata: Metadata = {
-  title: { absolute: "Ezzo | استراتيجية ايزو وبوت EZZO SPX BOT للفيوتشر والخيارات" },
+  title: { absolute: "Ezzo | أوبشن SPX والحسابات الممولة واستراتيجية ايزو" },
   alternates: { canonical: "/" },
 };
 

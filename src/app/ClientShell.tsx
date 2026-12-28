@@ -7,11 +7,10 @@ import { Providers } from "@/app/providers";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import ScriptLoader from "@/components/ScriptLoader";
-import LoadingScreen from "@/components/LoadingScreen";
 import CookieConsent from "@/components/CookieConsent";
 import PageTransition from "@/components/animations/PageTransition";
 import ScrollProgress from "@/components/animations/ScrollProgress";
-import SiteScene from "@/components/animations/SiteScene";
+import { DotPattern } from "@/components/magicui/dot-pattern";
 import { LazyMotion, domMax, MotionConfig } from "framer-motion";
 
 // Lazy load below-fold components
@@ -27,22 +26,15 @@ export default function ClientShell({ children }: { children: React.ReactNode })
   return (
     <>
       <ScriptLoader />
-        <LoadingScreen />
-
         <LazyMotion features={domMax}>
           <MotionConfig reducedMotion="user">
             <div className="relative flex min-h-screen flex-col overflow-hidden text-gray-100">
 
-              {/* Background decorations (CSS only, zero JS cost) */}
+              {/* Background */}
               <div className="pointer-events-none fixed inset-0 -z-10">
-                <div className="absolute -top-24 left-1/4 h-72 w-72 rounded-full bg-orange-500/20 blur-[80px] sm:blur-[140px]" />
-                <div className="absolute bottom-[-10%] right-1/3 h-80 w-80 rounded-full bg-orange-400/15 blur-[80px] sm:blur-[160px]" />
-                <div className="absolute inset-0 grid-overlay grid-drift opacity-40" />
-                <div className="ambient-orb" />
-                <div className="absolute inset-0 vignette" />
-                <div className="absolute inset-0 grain" />
+                <DotPattern className="[mask-image:radial-gradient(ellipse_at_top,black,transparent_75%)]" />
+                <div className="absolute -top-40 left-1/2 h-96 w-[48rem] -translate-x-1/2 rounded-full bg-orange-500/15 blur-[110px]" />
               </div>
-              <SiteScene />
               <ScrollProgress />
               {/*  */}
               <Providers>

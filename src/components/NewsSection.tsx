@@ -83,7 +83,7 @@ function NewsCardSmall({ article }: { article: Article }) {
       href={article.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex items-start gap-3 rounded-2xl border border-white/5 bg-white/3 p-3.5 transition-all duration-300 hover:border-orange-500/20 hover:bg-white/5"
+      className="group flex items-start gap-3 rounded-2xl border border-white/5 bg-white/[0.03] p-3.5 transition-all duration-300 hover:border-orange-500/20 hover:bg-white/5"
     >
       <div className="relative h-14 w-14 flex-shrink-0 overflow-hidden rounded-xl bg-white/5">
         {article.urlToImage ? (
@@ -116,7 +116,7 @@ function NewsCardSmall({ article }: { article: Article }) {
 
 function SkeletonCard({ large }: { large?: boolean }) {
   return (
-    <div className="animate-pulse rounded-3xl border border-white/5 bg-white/3 overflow-hidden">
+    <div className="animate-pulse rounded-3xl border border-white/5 bg-white/[0.03] overflow-hidden">
       {large && <div className="h-52 w-full bg-white/5" />}
       <div className={`${large ? 'p-5' : 'p-3.5 flex gap-3'}`}>
         {!large && <div className="h-14 w-14 rounded-xl bg-white/5 flex-shrink-0" />}

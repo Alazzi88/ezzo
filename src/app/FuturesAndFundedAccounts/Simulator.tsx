@@ -2,15 +2,16 @@
 
 import { useState, useMemo, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { futuresCompanies } from '@/data/futuresCompanies';
+import { LogoPlate } from '@/components/LogoPlate';
 
-// Defined list of companies with simulator-specific data matching page.tsx
+// Simulator view of the shared company data
 interface SimPlan {
   name: string;
   price: string;
   profit: string;
   maxLoss: string;
   contracts: string;
-  sizeValue: number; // numeric value of size e.g. 50000
   dailyStop: 'yes' | 'no'; // هل يوجد حد خسارة يومي منفصل لهذه الخطة
   accountType: 'evaluation' | 'instant'; // نوع الحساب: تحدي/تدرّج أو فوري
   hasActivationFee?: boolean; // اختياري: يتجاوز رسوم التفعيل على مستوى الشركة (لخطط مثل مسارات Topstep المتعددة)
@@ -20,6 +21,7 @@ interface SimCompany {
   name: string;
   monogram?: { text: string; from: string; to: string };
   logo?: string;
+  logoBg?: string;
   activationFee: string;
   activationFeeValue: number; // numeric for calculations
   profitSplitRule: string;
@@ -32,315 +34,39 @@ interface SimCompany {
   calcSplit: (profit: number) => { trader: number; company: number; note?: string };
 }
 
-const SIM_COMPANIES: SimCompany[] = [
-  {
-    name: 'Alpha Futures',
-    logo: '/img/companies/alphafutures.png',
-    activationFee: 'رسوم صغيرة لتفعيل Qualified (0$ لحسابات Zero)',
-    activationFeeValue: 0,
-    profitSplitRule: 'نسبة أرباح تصل إلى 90% للمتداول و10% للشركة',
-    payoutRule: '5 أيام تداول رابحة بـ200$+ قبل السحب الأول',
-    drawdownRule: 'حد خسارة أقصى (MLL) يُحسب نهاية اليوم، ويبقى ثابتاً بعد أول سحب',
-    consistencyRule: '40% كحد أقصى لربح اليوم الواحد من إجمالي الربح المستهدف',
-    minTradingDays: 'يوم واحد لحساب Zero و3 أيام لPremium/Advanced',
-    nextStepRule: 'تتحول لحساب Qualified ممول محاكاة، وبدء السحب بعد تلبية الشروط',
-    plans: [
-      { name: 'Zero 25K', price: '$79/شهر', profit: '$1,500', maxLoss: '$1,500', contracts: '1 عقد قياسي', sizeValue: 25000, dailyStop: 'yes', accountType: 'evaluation' },
-      { name: 'Zero 50K', price: '$119/شهر', profit: '$3,000', maxLoss: '$3,000', contracts: '3 عقود قياسية', sizeValue: 50000, dailyStop: 'yes', accountType: 'evaluation' },
-      { name: 'Zero 100K', price: '$239/شهر', profit: '$6,000', maxLoss: '$6,000', contracts: '6 عقود قياسية', sizeValue: 100000, dailyStop: 'yes', accountType: 'evaluation' },
-    ],
-    calcSplit: (profit) => ({ trader: profit * 0.9, company: profit * 0.1 }),
+const SIM_COMPANIES: SimCompany[] = futuresCompanies.map((c) => ({
+  name: c.name,
+  logo: c.logo,
+  logoBg: c.logoBg,
+  activationFee: c.rules.activationFee ?? 'لا توجد',
+  activationFeeValue: c.activationFeeValue,
+  profitSplitRule: c.rules.profitSplit ?? '—',
+  payoutRule: c.rules.payoutTime,
+  drawdownRule: c.rules.drawdownType,
+  consistencyRule: c.rules.consistencyRule,
+  minTradingDays: c.rules.minTradingDays,
+  nextStepRule: c.rules.nextStep ?? '—',
+  plans: c.plans.map((p) => ({
+    name: p.name,
+    price: p.price,
+    profit: p.profit.replace(/^هدف /, ''),
+    maxLoss: p.maxLoss ?? '—',
+    contracts: p.contracts ?? '—',
+    dailyStop: p.dailyStop ? 'yes' : 'no',
+    accountType: p.instant ? 'instant' : 'evaluation',
+    hasActivationFee: p.hasActivationFee,
+  })),
+  calcSplit: (profit) => {
+    let trader = 0;
+    let from = 0;
+    for (const tier of c.splitTiers ?? []) {
+      trader += Math.max(0, Math.min(profit, tier.upTo) - from) * tier.rate;
+      from = tier.upTo;
+    }
+    trader += Math.max(0, profit - from) * c.splitRate;
+    return { trader, company: profit - trader, note: c.splitNote };
   },
-  {
-    name: 'Topstep',
-    logo: '/img/companies/topstep.png',
-    activationFee: '$149 رسوم تفعيل لمرة واحدة (Express Funded)',
-    activationFeeValue: 149,
-    profitSplitRule: '90% للمتداول و10% للشركة',
-    payoutRule: '5 أيام رابحة بـ150$+ (للمسار القياسي) أو 3 أيام + شرط اتساق',
-    drawdownRule: 'حد خسارة متحرك (Trailing) يُحتسب نهاية اليوم ويتوقف عند الرصيد الابتدائي',
-    consistencyRule: '40% كحد أقصى لربح اليوم الواحد لتجنب خرق الاتساق',
-    minTradingDays: 'لا يوجد حد أدنى لعدد الأيام لاجتياز التقييم',
-    nextStepRule: 'الانتقال لحساب Express Funded (محاكى) ثم الترقية لحساب Live حقيقي بدفعات غير محدودة',
-    plans: [
-      { name: '50K — Standard Path (برسوم تفعيل)', price: '$49/شهر', profit: '$3,000', maxLoss: '$2,000', contracts: '5 عقود / 50 مصغر', sizeValue: 50000, dailyStop: 'no', accountType: 'evaluation', hasActivationFee: true },
-      { name: '50K — No Activation Fee', price: '$95/شهر', profit: '$3,000', maxLoss: '$2,000', contracts: '5 عقود / 50 مصغر', sizeValue: 50000, dailyStop: 'no', accountType: 'evaluation', hasActivationFee: false },
-      { name: '50K — No Activation Fee + وقف يومي (خصم 10$)', price: '$85/شهر', profit: '$3,000', maxLoss: '$2,000', contracts: '5 عقود / 50 مصغر', sizeValue: 50000, dailyStop: 'yes', accountType: 'evaluation', hasActivationFee: false },
-      { name: '100K — Standard Path (برسوم تفعيل)', price: '$99/شهر', profit: '$6,000', maxLoss: '$3,000', contracts: '10 عقود / 100 مصغر', sizeValue: 100000, dailyStop: 'no', accountType: 'evaluation', hasActivationFee: true },
-      { name: '100K — No Activation Fee', price: '$149/شهر', profit: '$6,000', maxLoss: '$3,000', contracts: '10 عقود / 100 مصغر', sizeValue: 100000, dailyStop: 'no', accountType: 'evaluation', hasActivationFee: false },
-      { name: '100K — No Activation Fee + وقف يومي (خصم 20$)', price: '$129/شهر', profit: '$6,000', maxLoss: '$3,000', contracts: '10 عقود / 100 مصغر', sizeValue: 100000, dailyStop: 'yes', accountType: 'evaluation', hasActivationFee: false },
-      { name: '150K — Standard Path (برسوم تفعيل)', price: '$199/شهر', profit: '$9,000', maxLoss: '$4,500', contracts: '15 عقد / 150 مصغر', sizeValue: 150000, dailyStop: 'no', accountType: 'evaluation', hasActivationFee: true },
-      { name: '150K — No Activation Fee', price: '$229/شهر', profit: '$9,000', maxLoss: '$4,500', contracts: '15 عقد / 150 مصغر', sizeValue: 150000, dailyStop: 'no', accountType: 'evaluation', hasActivationFee: false },
-      { name: '150K — No Activation Fee + وقف يومي (خصم 30$)', price: '$199/شهر', profit: '$9,000', maxLoss: '$4,500', contracts: '15 عقد / 150 مصغر', sizeValue: 150000, dailyStop: 'yes', accountType: 'evaluation', hasActivationFee: false },
-    ],
-    calcSplit: (profit) => ({ trader: profit * 0.9, company: profit * 0.1 }),
-  },
-  {
-    name: 'Tradeify',
-    logo: '/img/companies/tradeify.png',
-    activationFee: 'لا توجد رسوم تفعيل (مجاني بالكامل)',
-    activationFeeValue: 0,
-    profitSplitRule: 'تصل إلى 90% للمتداول و10% للشركة',
-    payoutRule: 'دورة سحب Flex أو Daily حسب اختيارك بدون قيود أيام معقدة',
-    drawdownRule: 'حد خسارة نهاية اليوم يتوقف عند الرصيد الابتدائي، ويُقفل بعد تجاوزه بـ100$',
-    consistencyRule: '40% أثناء التقييم فقط ويُلغى تماماً بعد التمويل',
-    minTradingDays: '3 أيام تداول كحد أدنى لاجتياز الاختبار',
-    nextStepRule: 'تفعيل حساب ممول محاكاة فوراً بنفس نسبة الربح وسحب مرن',
-    plans: [
-      { name: 'Select Challenge 25K', price: '$109 (مرة واحدة)', profit: '$1,500', maxLoss: '$1,000', contracts: '1 قياسي / 10 مصغر', sizeValue: 25000, dailyStop: 'no', accountType: 'evaluation' },
-      { name: 'Select Challenge 50K', price: '$165 (مرة واحدة)', profit: '$3,000', maxLoss: '$2,000', contracts: '4 قياسي / 40 مصغر', sizeValue: 50000, dailyStop: 'no', accountType: 'evaluation' },
-      { name: 'Select Challenge 100K', price: '$265 (مرة واحدة)', profit: '$6,000', maxLoss: '$3,000', contracts: '8 قياسي / 80 مصغر', sizeValue: 100000, dailyStop: 'no', accountType: 'evaluation' },
-      { name: 'Growth 25K (بوقف يومي)', price: '$99 (مرة واحدة)', profit: '$1,500', maxLoss: '$1,000', contracts: '1 قياسي / 10 مصغر', sizeValue: 25000, dailyStop: 'yes', accountType: 'evaluation' },
-      { name: 'Growth 50K (بوقف يومي)', price: '$150 (مرة واحدة)', profit: '$3,000', maxLoss: '$2,000', contracts: '4 قياسي / 40 مصغر', sizeValue: 50000, dailyStop: 'yes', accountType: 'evaluation' },
-      { name: 'Lightning 50K (فوري)', price: '$185 (مرة واحدة)', profit: '—', maxLoss: '$2,000', contracts: '4 قياسي / 40 مصغر', sizeValue: 50000, dailyStop: 'yes', accountType: 'instant' },
-    ],
-    calcSplit: (profit) => ({ trader: profit * 0.9, company: profit * 0.1 }),
-  },
-  {
-    name: 'AquaFuture',
-    logo: '/img/companies/aquafutures.png',
-    activationFee: 'لا توجد رسوم تفعيل (0$ تفعيل)',
-    activationFeeValue: 0,
-    profitSplitRule: '100% من أول $15,000 أرباح ثم 90% للمتداول',
-    payoutRule: 'أول سحب بعد 14 يوماً، وسحب أسبوعي لحسابات Beginner',
-    drawdownRule: 'حد خسارة نهاية اليوم لحسابات Beginner وStandard',
-    consistencyRule: '40% لحسابات Beginner (تقييم وتمويل) ولا يوجد أثناء تقييم Standard',
-    minTradingDays: 'يوم تداول واحد كحد أدنى لاجتياز التقييم',
-    nextStepRule: 'مراجعة الهوية KYC وتنشيط الحساب الممول خلال 24 إلى 72 ساعة دون رسوم تفعيل',
-    plans: [
-      { name: 'Beginner 25K', price: '$50 (مرة واحدة)', profit: '$1,500', maxLoss: '$1,500', contracts: '1 عقد قياسي', sizeValue: 25000, dailyStop: 'yes', accountType: 'evaluation' },
-      { name: 'Beginner 50K', price: '$65 (مرة واحدة)', profit: '$3,000', maxLoss: '$2,000', contracts: '3 عقود قياسية', sizeValue: 50000, dailyStop: 'yes', accountType: 'evaluation' },
-      { name: 'Standard 100K', price: '$125 (مرة واحدة)', profit: '$6,000', maxLoss: '$3,000', contracts: '6 عقود قياسية', sizeValue: 100000, dailyStop: 'no', accountType: 'evaluation' },
-      { name: 'Standard 150K', price: '$185 (مرة واحدة)', profit: '$9,000', maxLoss: '$4,500', contracts: '10 عقود قياسية', sizeValue: 150000, dailyStop: 'no', accountType: 'evaluation' },
-    ],
-    calcSplit: (profit) => {
-      if (profit <= 15000) {
-        return { trader: profit, company: 0, note: '100% حصتك لأن الأرباح أقل من 15K$' };
-      }
-      const extra = profit - 15000;
-      return { trader: 15000 + extra * 0.9, company: extra * 0.1, note: 'أول 15K$ كاملة لك، و90% مما فوقها' };
-    },
-  },
-  {
-    name: 'My Funded Futures',
-    logo: '/img/companies/myfundedfutures.png',
-    activationFee: 'لا توجد رسوم تفعيل (0$)',
-    activationFeeValue: 0,
-    profitSplitRule: 'تصل إلى 90% على خطط Rapid و80% للخطط العادية',
-    payoutRule: 'توزيع وسحب أرباح دوري ومرن حسب نوع الخطة',
-    drawdownRule: '3% نهاية اليوم (Core/Pro) أو 4% لحظي (Rapid) أو 4% ثابت نهاية اليوم (Flex)',
-    consistencyRule: 'تتراوح بين 40% إلى 50% حسب الخطة المختارة',
-    minTradingDays: 'يومان لخطة Core ويوم واحد لخطة Builder',
-    nextStepRule: 'تفعيل حساب ممول محاكاة فوراً بنفس الخطة دون مرحلة انتظار معقدة',
-    plans: [
-      { name: 'Core 25K', price: '$77/شهر', profit: '$1,500', maxLoss: '$1,500', contracts: '2 عقود قياسية', sizeValue: 25000, dailyStop: 'no', accountType: 'evaluation' },
-      { name: 'Core 50K', price: '$157/شهر', profit: '$3,000', maxLoss: '$2,000', contracts: '4 عقود قياسية', sizeValue: 50000, dailyStop: 'no', accountType: 'evaluation' },
-      { name: 'Rapid 100K (فوري)', price: '$267/شهر', profit: '—', maxLoss: '$3,000', contracts: '8 عقود قياسية', sizeValue: 100000, dailyStop: 'yes', accountType: 'instant' },
-    ],
-    calcSplit: (profit) => ({ trader: profit * 0.9, company: profit * 0.1 }),
-  },
-  {
-    name: 'Earn2Trade',
-    logo: '/img/companies/earn2trade.png',
-    activationFee: '$139 تُخصم من أول سحب فقط لتفعيل بيانات البورصة، ومجانية للحسابات الحقيقية',
-    activationFeeValue: 139,
-    profitSplitRule: '80% للمتداول و20% للشركة ثابتاً',
-    payoutRule: 'دفع وسحب أسبوعي (كل أربعاء) بحد أدنى 100$ للسحب',
-    drawdownRule: 'حد خسارة متحرك (Trailing) يرتفع عند إغلاق اليوم مع مراقبة لحظية للخرق',
-    consistencyRule: '30% كحد أقصى لربح اليوم الواحد لضمان ثبات الأداء',
-    minTradingDays: 'لا يوجد حد أدنى من الأيام حالياً في برنامج TCP',
-    nextStepRule: 'تمويل مضمون والحصول على حساب LiveSim محاكى أو حساب حي مباشرة مع خطة تدرج حجم العقود',
-    plans: [
-      { name: 'TCP25', price: '$60/شهر', profit: '$1,750', maxLoss: '$1,500', contracts: '3 عقود قياسية', sizeValue: 25000, dailyStop: 'yes', accountType: 'evaluation', hasActivationFee: true },
-      { name: 'TCP50', price: '$76/شهر', profit: '$3,000', maxLoss: '$2,000', contracts: '6 عقود قياسية', sizeValue: 50000, dailyStop: 'yes', accountType: 'evaluation', hasActivationFee: true },
-      { name: 'TCP100', price: '$140/شهر', profit: '$6,000', maxLoss: '$3,500', contracts: '12 عقد قياسي', sizeValue: 100000, dailyStop: 'yes', accountType: 'evaluation', hasActivationFee: true },
-    ],
-    calcSplit: (profit) => ({ trader: profit * 0.8, company: profit * 0.2 }),
-  },
-  {
-    name: 'Blue Guardian Futures',
-    logo: '/img/companies/blueguardian.png',
-    activationFee: 'لا توجد رسوم تفعيل',
-    activationFeeValue: 0,
-    profitSplitRule: '100% من أول $15,000 أرباح ثم 90% للمتداول',
-    payoutRule: 'أول سحب بعد 14 يوماً من أول صفقة، ثم كل 14 يوماً بشكل دوري',
-    drawdownRule: 'حد خسارة نهاية اليوم لجميع الخطط ويتوقف عند الرصيد الابتدائي',
-    consistencyRule: '40% أثناء التقييم، وتتراوح بين 20% إلى 40% بعد التمويل حسب الخطة',
-    minTradingDays: '5 أيام تداول رابحة كل 7 أيام للحفاظ على نشاط الحساب الممول',
-    nextStepRule: 'تفعيل حساب ممول محاكى بنفس قواعد التحدي فوراً بعد الاجتياز وتأكيد المستندات',
-    plans: [
-      { name: 'Standard One-Step 50K', price: '$85 (تقريبي)', profit: '$3,000', maxLoss: '$2,000', contracts: '3 عقود قياسية', sizeValue: 50000, dailyStop: 'yes', accountType: 'evaluation' },
-      { name: 'Reverse One-Step 50K', price: '$110 (تقريبي)', profit: '$3,000', maxLoss: 'لا يوجد خسارة يومي', contracts: '6 عقود قياسية', sizeValue: 50000, dailyStop: 'no', accountType: 'evaluation' },
-      { name: 'Direct 50K (فوري)', price: '$135 (تقريبي)', profit: '—', maxLoss: 'لا يوجد خسارة يومي', contracts: '4 عقود قياسية', sizeValue: 50000, dailyStop: 'no', accountType: 'instant' },
-    ],
-    calcSplit: (profit) => {
-      if (profit <= 15000) {
-        return { trader: profit, company: 0, note: '100% حصتك لأن الأرباح أقل من 15K$' };
-      }
-      const extra = profit - 15000;
-      return { trader: 15000 + extra * 0.9, company: extra * 0.1, note: 'أول 15K$ كاملة لك، و90% مما فوقها' };
-    },
-  },
-  {
-    name: 'FundedNext',
-    logo: '/img/companies/fundednext.png',
-    activationFee: 'لا توجد رسوم تفعيل (0$ تفعيل)',
-    activationFeeValue: 0,
-    profitSplitRule: 'نسبة أرباح 80% وتصل حتى 95% في خطط Flex',
-    payoutRule: 'سحب الأرباح متاح كل 3 أيام وبسرعة تامة',
-    drawdownRule: 'حد خسارة تراكمي نهاية اليوم يتوقف عند وصوله للرصيد الابتدائي (بدون حد يومي منفصل في Rapid)',
-    consistencyRule: '40% بعد التمويل فقط، ولا توجد شروط اتساق أثناء التحدي',
-    minTradingDays: 'يمكن اجتياز التحدي في يوم واحد فقط (بدون حد أدنى)',
-    nextStepRule: 'حساب ممول محاكاة بربح 80% وسحب كل 3 أيام، وعند تحقيق $100K أرباح تُرقّى لحساب حي حقيقي',
-    plans: [
-      { name: 'Rapid 25K', price: '$99.99 (مرة واحدة)', profit: '$1,500', maxLoss: '$1,000', contracts: '2 قياسي / 10 مصغر', sizeValue: 25000, dailyStop: 'no', accountType: 'evaluation' },
-      { name: 'Rapid 50K', price: '$199.99 (مرة واحدة)', profit: '$3,000', maxLoss: '$2,000', contracts: '3 قياسي / 15 مصغر', sizeValue: 50000, dailyStop: 'no', accountType: 'evaluation' },
-      { name: 'Legacy 100K', price: '$279.99 (مرة واحدة)', profit: '$5,000', maxLoss: '$2,500', contracts: '5 قياسي / 25 مصغر', sizeValue: 100000, dailyStop: 'no', accountType: 'evaluation' },
-      { name: 'Bolt 50K (فوري)', price: '$220 (مرة واحدة)', profit: '—', maxLoss: '$2,000', contracts: '3 قياسي / 15 مصغر', sizeValue: 50000, dailyStop: 'yes', accountType: 'instant' },
-    ],
-    calcSplit: (profit) => ({ trader: profit * 0.8, company: profit * 0.2 }),
-  },
-  {
-    name: 'Futures Elite',
-    logo: '/img/companies/futureselite.png',
-    activationFee: 'لا توجد رسوم تفعيل (0$)',
-    activationFeeValue: 0,
-    profitSplitRule: 'تصل إلى 90% للمتداول و10% للشركة',
-    payoutRule: 'دورة سحب كل 5 أيام تداول رابحة بحد أدنى يومي 150$-350$',
-    drawdownRule: 'حد خسارة نهاية اليوم لمسار Elite، ومتحرك لحظي لمسار Prime',
-    consistencyRule: '50% أثناء تحدي Elite و40% بعد التمويل لمسار Prime',
-    minTradingDays: '5 أيام تداول رابحة قبل كل دورة سحب لتفعيل الدفعة',
-    nextStepRule: 'تفعيل حساب ممول تلقائي وفوري فور تخطي التقييم وإرسال العقد الرقمي',
-    plans: [
-      { name: 'Prime 50K', price: '$99 (مرة واحدة)', profit: '$3,000', maxLoss: '$2,000', contracts: '3 عقود قياسية', sizeValue: 50000, dailyStop: 'no', accountType: 'evaluation' },
-      { name: 'Prime 100K', price: '$189 (مرة واحدة)', profit: '$6,000', maxLoss: '$3,000', contracts: '8 عقود قياسية', sizeValue: 100000, dailyStop: 'no', accountType: 'evaluation' },
-      { name: 'Prime 150K', price: '$279 (مرة واحدة)', profit: '$9,000', maxLoss: '$4,500', contracts: '12 عقد قياسي', sizeValue: 150000, dailyStop: 'no', accountType: 'evaluation' },
-      { name: 'Instant 50K (فوري)', price: '$310 (مرة واحدة)', profit: '—', maxLoss: '$2,000', contracts: '4 عقود قياسية', sizeValue: 50000, dailyStop: 'no', accountType: 'instant' },
-    ],
-    calcSplit: (profit) => ({ trader: profit * 0.9, company: profit * 0.1 }),
-  },
-  {
-    name: 'E8 Markets',
-    logo: '/img/companies/e8markets.png',
-    activationFee: 'تم إلغاء رسوم التفعيل (0$)',
-    activationFeeValue: 0,
-    profitSplitRule: '80% للمتداول و20% للشركة',
-    payoutRule: 'سحب أسبوعي بشرط اجتياز 5 أيام رابحة بين السحوبات',
-    drawdownRule: 'حد خسارة ديناميكي نهاية اليوم يتوقف عند وصوله للحد المخصص',
-    consistencyRule: '35% (قاعدة أفضل يوم) لضمان اتساق الصفقات وعدم الاعتماد على صفقة واحدة',
-    minTradingDays: '5 أيام تداول رابحة لتفعيل السحب الأسبوعي',
-    nextStepRule: 'الترقية المباشرة لحساب Signature الممول وبدء التداول الفوري وسحب أسبوعي بعد 5 أيام رابحة',
-    plans: [
-      { name: 'Signature 50K', price: '$88 (مرة واحدة)', profit: '$3,000 (6%)', maxLoss: '$2,000', contracts: '4 عقود قياسية', sizeValue: 50000, dailyStop: 'no', accountType: 'evaluation' },
-      { name: 'Signature 100K', price: '$149 (مرة واحدة)', profit: '$6,000 (6%)', maxLoss: '$3,000', contracts: '8 عقود قياسية', sizeValue: 100000, dailyStop: 'no', accountType: 'evaluation' },
-      { name: 'Signature 150K', price: '$198 (مرة واحدة)', profit: '$9,000 (6%)', maxLoss: '$4,500', contracts: '12 عقد قياسي', sizeValue: 150000, dailyStop: 'no', accountType: 'evaluation' },
-    ],
-    calcSplit: (profit) => ({ trader: profit * 0.8, company: profit * 0.2 }),
-  },
-  {
-    name: 'Funded Futures Family',
-    logo: '/img/companies/fundedfuturesfamily.png',
-    activationFee: 'لا توجد رسوم تفعيل إضافية',
-    activationFeeValue: 0,
-    profitSplitRule: '100% من أول $10,000 ربح ثم 90% للمتداول و10% للشركة',
-    payoutRule: 'من 3 إلى 7 أيام تداول رابحة لتفعيل السحب الأول حسب نوع الخطة',
-    drawdownRule: 'نهاية اليوم لخطط Prime/Premier Plus، ومتحرك لحظي لVelocity/S2F',
-    consistencyRule: '40% في معظم الخطط و25% في خطة الحساب الواحد منخفض التكلفة',
-    minTradingDays: 'يوم واحد للتقييم، ومن 3-7 أيام رابحة قبل تفعيل السحب الممول',
-    nextStepRule: 'تنشيط حساب ممول محاكى بنفس قواعد وعائلة الخطة المحددة فور النجاح',
-    plans: [
-      { name: 'Premier Plus 50K', price: '$89/شهر', profit: '$1,500', maxLoss: '$2,000', contracts: '3 عقود قياسية', sizeValue: 50000, dailyStop: 'no', accountType: 'evaluation' },
-      { name: 'Premier Plus 100K', price: '$149/شهر', profit: '$3,000', maxLoss: '$3,000', contracts: '6 عقود قياسية', sizeValue: 100000, dailyStop: 'no', accountType: 'evaluation' },
-      { name: 'Premier Plus 150K', price: '$229/شهر', profit: '$6,000', maxLoss: '$4,500', contracts: '15 عقد قياسي', sizeValue: 150000, dailyStop: 'no', accountType: 'evaluation' },
-      { name: 'S2F 50K (فوري)', price: '$260 (مرة واحدة)', profit: '—', maxLoss: '$2,000', contracts: '5 عقود قياسية', sizeValue: 50000, dailyStop: 'no', accountType: 'instant' },
-    ],
-    calcSplit: (profit) => {
-      if (profit <= 10000) {
-        return { trader: profit, company: 0, note: '100% حصتك لأن الأرباح أقل من 10K$' };
-      }
-      const extra = profit - 10000;
-      return { trader: 10000 + extra * 0.9, company: extra * 0.1, note: 'أول 10K$ كاملة لك، و90% مما فوقها' };
-    },
-  },
-  {
-    name: 'The Trading Pit Futures',
-    logo: '/img/companies/thetradingpit.png',
-    activationFee: '$129 لمرة واحدة (تتوفر عروض ترويجية مجانية بقيمة 0$)',
-    activationFeeValue: 0,
-    profitSplitRule: '80% للمتداول و20% للشركة',
-    payoutRule: 'أول سحب بعد 5 أيام رابحة بـ200$+ بحد أقصى 50% من الأرباح المحققة أو $5,000 كحد أقصى أول سحبين',
-    drawdownRule: 'تريلينغ نهاية اليوم يتوقف عند الرصيد الابتدائي، مع آلية Daily Pause للإيقاف المؤقت بدلاً من إغلاق الحساب',
-    consistencyRule: '5 أيام رابحة بـ200$+ كبديل لشرط الاتساق التقليدي المئوي',
-    minTradingDays: '3 أيام تداول كحد أدنى وفترة تحدي قصوى 30 يوماً',
-    nextStepRule: 'تفعيل حساب Earning Phase ممول مباشرة، مع تدرج عدد العقود تلقائياً بناءً على الربح المحقق',
-    plans: [
-      { name: '50K', price: '$99 (مرة واحدة)', profit: '$3,000', maxLoss: '$2,000', contracts: '5 عقود / 50 مصغر', sizeValue: 50000, dailyStop: 'yes', accountType: 'evaluation' },
-      { name: '100K', price: '$189 (مرة واحدة)', profit: '$6,000', maxLoss: '$3,000', contracts: '10 عقود / 100 مصغر', sizeValue: 100000, dailyStop: 'yes', accountType: 'evaluation' },
-      { name: '150K', price: '$289 (مرة واحدة)', profit: '$9,000', maxLoss: '$4,500', contracts: '15 عقد / 150 مصغر', sizeValue: 150000, dailyStop: 'yes', accountType: 'evaluation' },
-    ],
-    calcSplit: (profit) => ({ trader: profit * 0.8, company: profit * 0.2 }),
-  },
-  {
-    name: 'Hola Prime Futures',
-    logo: '/img/companies/holaprime.png',
-    activationFee: '0$ رسوم تفعيل مع استرداد كامل لرسوم التحدي',
-    activationFeeValue: 0,
-    profitSplitRule: '90% للمتداول و10% للشركة مع استرداد رسوم التقييم',
-    payoutRule: 'سحب أسبوعي كل 7 أيام تقويمية دون شروط أيام رابحة معقدة',
-    drawdownRule: 'تريلينغ 3% إلى 4% حسب حجم الحساب المختار',
-    consistencyRule: '40% في تحدي خطوة واحدة، 35% في الحساب الممول، و20% في الحساب المباشر',
-    minTradingDays: 'لا يوجد حد أدنى لعدد أيام التداول لاجتياز التقييم',
-    nextStepRule: 'تنشيط حساب ممول محاكى بربح 90% بعد إثبات الهوية KYC',
-    plans: [
-      { name: '1-Step Prime 50K', price: '$99 (مرة واحدة)', profit: '$3,000 (6%)', maxLoss: '$2,000 (4%)', contracts: '5 عقود قياسية', sizeValue: 50000, dailyStop: 'no', accountType: 'evaluation' },
-      { name: '1-Step Prime 100K', price: '$179 (مرة واحدة)', profit: '$6,000 (6%)', maxLoss: '$3,000 (3%)', contracts: '10 عقود قياسية', sizeValue: 100000, dailyStop: 'no', accountType: 'evaluation' },
-      { name: 'Instant Direct 50K (فوري)', price: '$210 (مرة واحدة)', profit: '—', maxLoss: '$2,000 (4%)', contracts: '3 عقود قياسية', sizeValue: 50000, dailyStop: 'yes', accountType: 'instant' },
-    ],
-    calcSplit: (profit) => ({ trader: profit * 0.9, company: profit * 0.1 }),
-  },
-  {
-    name: 'TradeDay',
-    logo: '/img/companies/tradeday.png',
-    activationFee: '$139 رسوم تفعيل لمرة واحدة لكل حساب Funded Sim جديد',
-    activationFeeValue: 139,
-    profitSplitRule: '50% من أول $4,000 ثم 80% للمتداول، وتصل لـ 90% في الحساب الحي',
-    payoutRule: 'Quick Pay: سحب من اليوم الأول — Fast Pass: بعد 5 أيام تداول و5 أيام رابحة',
-    drawdownRule: 'تريلينغ حسب اختيارك (لحظي أو نهاية اليوم في Quick Pay، ونهاية اليوم فقط في Fast Pass)',
-    consistencyRule: '30% في مسار Quick Pay و45% في مسار Fast Pass',
-    minTradingDays: '5 أيام في تقييم Quick Pay و3 أيام في Fast Pass',
-    nextStepRule: 'حساب ممول محاكى (Funded Sim)، والترقية لحساب Live حقيقي بنسبة ربح 90% بعد إثبات الالتزام',
-    plans: [
-      { name: 'QuickPay 50K Intraday', price: '$125/شهر', profit: '$3,000', maxLoss: '$2,000', contracts: '5 عقود / 50 مصغر', sizeValue: 50000, dailyStop: 'no', accountType: 'evaluation' },
-      { name: 'QuickPay 100K Intraday', price: '$230/شهر', profit: '$6,000', maxLoss: '$3,000', contracts: '10 عقود / 50 مصغر', sizeValue: 100000, dailyStop: 'no', accountType: 'evaluation' },
-      { name: 'FastPass 150K EOD', price: '$350/شهر', profit: '$9,000', maxLoss: '$4,500', contracts: '15 عقد / 50 مصغر', sizeValue: 150000, dailyStop: 'no', accountType: 'evaluation' },
-    ],
-    calcSplit: (profit) => {
-      if (profit <= 4000) {
-        return { trader: profit * 0.5, company: profit * 0.5, note: '50% حصتك لأول 4,000$ ربح' };
-      }
-      const extra = profit - 4000;
-      return { trader: 2000 + extra * 0.8, company: 2000 + extra * 0.2, note: '50% لأول 4K$ ثم 80% للباقي' };
-    },
-  },
-  {
-    name: 'FunderPro Futures',
-    logo: '/img/companies/funderpro.png',
-    activationFee: '$129 لمرة واحدة تُخصم من أول عملية سحب ناجحة',
-    activationFeeValue: 129,
-    profitSplitRule: 'تصاعدي يبدأ من 60% ثم 70% ثم 80% مع كل عملية سحب ناجحة',
-    payoutRule: 'أول سحب بعد 5 أيام رابحة بـ200$+، ثم سحب يومي بعد 15 يوم تداول نشط',
-    drawdownRule: 'تريلينغ نهاية اليوم يتحول لثابت عند الوصول للرصيد الابتدائي، وحد خسارة يومي 2%',
-    consistencyRule: '45% كحد أقصى لربح يوم واحد ويُلغى تماماً بعد أول 3 سحوبات ناجحة',
-    minTradingDays: '5 أيام تداول رابحة لتفعيل السحب الأول و15 يوماً للسحب اليومي',
-    nextStepRule: 'تفعيل حساب ممول مباشرة مع نسبة ربح متصاعدة تلقائياً مع كل سحب ناجح',
-    plans: [
-      { name: '50K', price: '$79/شهر', profit: '$3,000 (6%)', maxLoss: '$2,000 (4%)', contracts: '5 عقود / 50 مصغر', sizeValue: 50000, dailyStop: 'yes', accountType: 'evaluation' },
-      { name: '100K', price: '$149/شهر', profit: '$6,000 (6%)', maxLoss: '$3,000 (3%)', contracts: '10 عقود / 100 مصغر', sizeValue: 100000, dailyStop: 'yes', accountType: 'evaluation' },
-      { name: '150K', price: '$219/شهر', profit: '$9,000 (6%)', maxLoss: '$4,500 (3%)', contracts: '15 عقد / 150 مصغر', sizeValue: 150000, dailyStop: 'yes', accountType: 'evaluation' },
-    ],
-    calcSplit: (profit) => ({ trader: profit * 0.8, company: profit * 0.2, note: 'بافتراض الوصول للمرحلة القصوى (80%) بعد التدرج' }),
-  },
-];
+}));
 
 type ActivationFilter = 'all' | 'yes' | 'no';
 type DailyStopFilter = 'all' | 'yes' | 'no';
@@ -399,8 +125,8 @@ export function Simulator() {
 
   // Parse target profit for Phase 1 simulation dynamically
   const targetProfitValue = useMemo(() => {
-    const clean = plan.profit.replace(/[^0-9]/g, '');
-    return parseInt(clean, 10) || 3000;
+    const amount = plan.profit.match(/\$([\d,]+)/);
+    return amount ? parseInt(amount[1].replace(/,/g, ''), 10) : 3000;
   }, [plan]);
 
   const splitResult = useMemo(() => {
@@ -499,14 +225,14 @@ export function Simulator() {
             <span className="text-[10px] font-mono uppercase tracking-wider text-orange-400/70 font-bold font-sans">01 / تحديد شركة التمويل</span>
             <span className="text-[9px] font-mono text-gray-600 font-sans">PRO-FIRM_SELECTION</span>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-[190px] overflow-y-auto pr-1 border border-white/5 bg-black/45 rounded-2xl p-2.5 custom-scrollbar">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-[300px] overflow-y-auto pr-1 border border-white/5 bg-black/45 rounded-2xl p-2.5 custom-scrollbar">
             {SIM_COMPANIES.map((comp, idx) => {
               const isSelected = selectedCompIndex === idx;
               return (
                 <button
                   key={comp.name}
                   onClick={() => handleCompanyChange(idx)}
-                  className={`relative flex items-center gap-2.5 rounded-xl border p-2.5 text-right transition-all duration-200 overflow-hidden ${
+                  className={`relative flex flex-col items-center gap-1.5 rounded-xl border p-2.5 text-center transition-all duration-200 overflow-hidden ${
                     isSelected
                       ? 'border-orange-500/40 bg-orange-500/10 text-white shadow-[0_0_20px_rgba(212,132,90,0.12)]'
                       : 'border-white/5 bg-white/[0.01] hover:bg-white/[0.03] text-gray-400 hover:text-gray-200'
@@ -515,22 +241,8 @@ export function Simulator() {
                   {/* Status Indicator Dot */}
                   <span className={`absolute top-1.5 left-1.5 w-1 h-1 rounded-full ${isSelected ? 'bg-orange-500 shadow-[0_0_6px_#d4845a]' : 'bg-white/10'}`} />
 
-                  {/* Monogram or Logo */}
-                  {comp.logo ? (
-                    <div className="flex-shrink-0 w-7 h-7 rounded-lg overflow-hidden bg-white">
-                      <img src={comp.logo} alt={comp.name} className="w-full h-full object-contain" />
-                    </div>
-                  ) : (
-                    <div
-                      className="flex-shrink-0 w-7 h-7 rounded-lg flex items-center justify-center font-bold text-[9px] text-white"
-                      style={{
-                        background: `linear-gradient(135deg, ${comp.monogram?.from}, ${comp.monogram?.to})`,
-                      }}
-                    >
-                      {comp.monogram?.text}
-                    </div>
-                  )}
-                  <span className="text-[11px] font-bold truncate leading-tight">{comp.name}</span>
+                  {comp.logo && <LogoPlate src={comp.logo} name={comp.name} bg={comp.logoBg} className="h-10 w-full" />}
+                  <span className="max-w-full text-[11px] font-bold truncate leading-tight">{comp.name}</span>
                 </button>
               );
             })}

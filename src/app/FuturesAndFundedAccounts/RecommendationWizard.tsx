@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
+import { LogoPlate } from '@/components/LogoPlate';
 import { futuresCompanies } from '@/data/futuresCompanies';
 import type { Company } from './CompanyCard';
 
@@ -15,20 +16,20 @@ type DllLevel = 'none' | 'optional' | 'strict';
 type ConsistencyLevel = 'none' | 'light' | 'strict';
 
 const PROFILE: Record<string, { dll: DllLevel; consistency: ConsistencyLevel }> = {
-  'Alpha Futures': { dll: 'none', consistency: 'strict' },
-  Topstep: { dll: 'optional', consistency: 'light' },
-  Tradeify: { dll: 'none', consistency: 'light' },
-  AquaFuture: { dll: 'none', consistency: 'light' },
-  'My Funded Futures': { dll: 'optional', consistency: 'strict' },
-  Earn2Trade: { dll: 'strict', consistency: 'light' },
-  'Blue Guardian Futures': { dll: 'none', consistency: 'strict' },
-  FundedNext: { dll: 'optional', consistency: 'light' },
-  'Futures Elite': { dll: 'none', consistency: 'strict' },
+  'Alpha Futures': { dll: 'optional', consistency: 'light' },
+  'Topstep': { dll: 'optional', consistency: 'light' },
+  'Tradeify': { dll: 'none', consistency: 'light' },
+  'AquaFuture': { dll: 'strict', consistency: 'light' },
+  'My Funded Futures': { dll: 'optional', consistency: 'light' },
+  'Earn2Trade': { dll: 'strict', consistency: 'light' },
+  'Blue Guardian Futures': { dll: 'optional', consistency: 'light' },
+  'FundedNext': { dll: 'none', consistency: 'light' },
+  'Futures Elite': { dll: 'optional', consistency: 'strict' },
   'E8 Markets': { dll: 'none', consistency: 'light' },
-  'Funded Futures Family': { dll: 'none', consistency: 'strict' },
+  'Funded Family One': { dll: 'none', consistency: 'light' },
   'The Trading Pit Futures': { dll: 'optional', consistency: 'light' },
   'Hola Prime Futures': { dll: 'none', consistency: 'light' },
-  TradeDay: { dll: 'optional', consistency: 'light' },
+  'TradeDay': { dll: 'optional', consistency: 'light' },
   'FunderPro Futures': { dll: 'strict', consistency: 'strict' },
 };
 
@@ -62,7 +63,7 @@ const ALL_PLANS: FlatPlan[] = futuresCompanies.flatMap((company) =>
     profit: plan.profit,
     maxLoss: plan.maxLoss,
   }))
-);
+).filter((p) => p.price > 0);
 
 /* ── Wizard questions ─────────────────────────────────────────── */
 type Budget = 'any' | 'low' | 'mid' | 'high';
@@ -78,29 +79,11 @@ const BUDGET_RANGES: Record<Budget, [number, number]> = {
 };
 
 function LogoMini({ company, size = 44 }: { company: Company; size?: number }) {
-  if (company.logo) {
-    return (
-      <div
-        className="flex flex-shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-white shadow-inner"
-        style={{ width: size, height: size }}
-      >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={company.logo} alt={company.name} className="h-full w-full object-contain" />
-      </div>
-    );
-  }
+  if (!company.logo) return null;
   return (
-    <div
-      className="flex flex-shrink-0 items-center justify-center rounded-xl font-extrabold text-white shadow-lg ring-1 ring-white/15"
-      style={{
-        width: size,
-        height: size,
-        fontSize: size * 0.28,
-        background: `linear-gradient(135deg, ${company.monogram?.from}, ${company.monogram?.to})`,
-      }}
-    >
-      {company.monogram?.text}
-    </div>
+    <span className="block shrink-0" style={{ width: size * 2.4 }}>
+      <LogoPlate src={company.logo} name={company.name} bg={company.logoBg} className="aspect-[3/1] w-full" />
+    </span>
   );
 }
 
@@ -137,6 +120,9 @@ export function RecommendationWizard() {
       if (consistencyPref === 'any') score += 1;
       else if (consistencyPref === 'flexible' && profile.consistency !== 'strict') score += 2;
       else if (consistencyPref === 'strict-ok') score += 1;
+
+      // Plans whose target we couldn't verify rank below complete ones
+      if (p.profit === 'راجع الموقع') score -= 2;
 
       return { plan: p, score, profile };
     });
@@ -351,7 +337,7 @@ function QuestionBlock({
               className={`rounded-2xl border px-5 py-3.5 text-sm font-semibold transition-all duration-200 ${
                 isActive
                   ? 'border-orange-500/60 bg-orange-500/12 text-orange-200 shadow-[0_0_20px_rgba(249,115,22,0.15)]'
-                  : 'border-white/8 bg-white/[0.02] text-gray-300 hover:border-orange-500/25 hover:bg-white/[0.04]'
+                  : 'border-white/[0.08] bg-white/[0.02] text-gray-300 hover:border-orange-500/25 hover:bg-white/[0.04]'
               }`}
             >
               {opt.label}
@@ -441,7 +427,7 @@ function ResultsTree({
               </div>
             </div>
 
-            <div className="mb-3 flex items-center justify-between rounded-xl border border-white/8 bg-black/30 px-3 py-2">
+            <div className="mb-3 flex items-center justify-between rounded-xl border border-white/[0.08] bg-black/30 px-3 py-2">
               <span className="text-[10px] text-gray-500">السعر</span>
               <span className="text-xs font-extrabold text-orange-300">{plan.priceDisplay}</span>
             </div>

@@ -46,10 +46,17 @@ module.exports = {
         'site': '#0d0b09',
       },
       animation: {
+        'magic-marquee': 'magicMarquee var(--duration) linear infinite',
+        aurora: 'aurora 8s ease-in-out infinite',
+        'spin-slow': 'spin 3.5s linear infinite',
+        'retro-grid': 'retroGrid 18s linear infinite',
         'fade-in-up': 'fadeInUp 0.5s ease-out forwards',
         'zoom-in': 'zoomIn 0.5s ease-out forwards',
       },
       keyframes: {
+        magicMarquee: { from: { transform: 'translateX(0)' }, to: { transform: 'translateX(calc(-100% - var(--gap)))' } },
+        aurora: { '0%, 100%': { backgroundPosition: '0% 50%' }, '50%': { backgroundPosition: '100% 50%' } },
+        retroGrid: { from: { transform: 'translateY(-50%)' }, to: { transform: 'translateY(0)' } },
         fadeInUp: {
           '0%': { opacity: '0', transform: 'translateY(20px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },

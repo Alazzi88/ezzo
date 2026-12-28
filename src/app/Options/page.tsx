@@ -1,101 +1,73 @@
 import PageBanner from '@/components/PageBanner';
+import { AuroraText } from '@/components/magicui/aurora-text';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { FadeIn, ScaleIn, StaggerContainer, StaggerItem, HoverCard } from '@/components/animations/MotionComponents';
 import OptionsCalculator from './Calculator';
 
+const TITLE = 'أوبشن SPX: توصيات وإشارات عقود الخيارات على تيليجرام';
+const DESCRIPTION =
+  'تعلّم الأوبشن الأمريكي واستقبل إشارات CALL وPUT على مؤشر SPX من بوت EZZO SPX BOT: سعر التنفيذ، الدخول، الهدف والوقف على تيليجرام، مع حاسبة عقود مجانية.';
+
 export const metadata: Metadata = {
-  title: 'EZZO SPX BOT | إشارات خيارات SPX على تيليجرام',
-  description:
-    'بوت EZZO SPX BOT يرصد مؤشر S&P 500 ويرسل إشارات CALL وPUT مع سعر الدخول والهدف مباشرةً على تيليجرام. تعلم أساسيات عقود الخيارات وابدأ التداول بثقة.',
+  title: TITLE,
+  description: DESCRIPTION,
   keywords: [
-    'EZZO SPX BOT', 'بوت الخيارات', 'عقود خيارات SPX', 'إشارات خيارات',
-    'SPX options bot', 'اشارات تداول', 'S&P 500 options', 'CALL PUT signals',
-    'تيليجرام تداول', 'بوت تيليجرام تداول', 'خيارات SPX', 'عقود مشتقة',
-    'تداول الخيارات', 'Options trading Arabic', 'Ezzo options',
+    'أوبشن', 'اوبشن', 'عقود الأوبشن', 'توصيات اوبشن', 'اوبشن امريكي', 'أوبشن SPX', 'عقود الخيارات',
+    'خيارات SPX', 'إشارات خيارات', '0DTE', 'CALL PUT', 'حاسبة الأوبشن', 'دلتا وثيتا',
+    'بوت أوبشن تيليجرام', 'EZZO SPX BOT', 'SPX options signals',
   ],
   alternates: { canonical: 'https://3zzo.com/Options' },
   openGraph: {
-    title: 'EZZO SPX BOT | إشارات عقود خيارات S&P 500',
-    description: 'إشارات CALL وPUT على SPX مباشرةً على تيليجرام — مع سعر الدخول والهدف وتحليل فني واضح.',
+    type: 'website',
+    locale: 'ar_SA',
+    siteName: 'Ezzo',
+    title: TITLE,
+    description: DESCRIPTION,
     url: 'https://3zzo.com/Options',
-    images: [{ url: 'https://3zzo.com/img/spx.webp', width: 1200, height: 630 }],
+    images: [{ url: 'https://3zzo.com/img/spx.webp', width: 2710, height: 1402, alt: 'EZZO SPX BOT لإشارات أوبشن SPX' }],
   },
+  twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION, images: ['https://3zzo.com/img/spx.webp'] },
 };
 
+// One list feeds both the visible FAQ and the FAQPage schema.
+const FAQS = [
+  { q: 'ما هو الأوبشن (عقد الخيار)؟', a: 'عقد يمنحك الحق، دون إلزام، في شراء (CALL) أو بيع (PUT) أصل بسعر محدد حتى تاريخ انتهاء محدد، مقابل قيمة تدفعها تسمى البريميوم.' },
+  { q: 'ما هو مؤشر SPX؟', a: 'SPX هو رمز مؤشر S&P 500 الذي يضم نحو 500 من أكبر الشركات الأمريكية، وعقود خياراته من أكثر العقود سيولة.' },
+  { q: 'ما الفرق بين أوبشن SPX وأوبشن SPY؟', a: 'خيارات SPX على المؤشر نفسه، تُسوّى نقداً ولا تُنفّذ إلا عند الانتهاء (أوروبية). خيارات SPY على صندوق متداول، تُسوّى بوحدات الصندوق ويمكن تنفيذها قبل الانتهاء، وحجم العقد نحو عُشر SPX.' },
+  { q: 'ما معنى عقود 0DTE؟', a: 'عقود تنتهي في نفس يوم تداولها. حركتها سريعة وتتآكل قيمتها الزمنية بسرعة، لذلك مخاطرها عالية جداً.' },
+  { q: 'هل أحتاج خبرة مسبقة في الأوبشن؟', a: 'الإشارة توضح سعر التنفيذ والدخول والهدف، لكن يُنصح بفهم الأساسيات ومخاطر العقود قبل الدخول بأي مبلغ.' },
+  { q: 'كيف أستلم توصيات الأوبشن؟', a: 'من خلال بوت EZZO SPX BOT على تيليجرام، وتصلك الإشارة فور صدورها بتفاصيلها.' },
+  { q: 'هل الأوبشن مضمون الربح؟', a: 'لا. قد تخسر كامل قيمة العقد. الإشارات لأغراض تعليمية ولا تمثل نصيحة مالية.' },
+];
+
 const OPTIONS_JSON_LD = {
-  "@context": "https://schema.org",
-  "@graph": [
+  '@context': 'https://schema.org',
+  '@graph': [
     {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "الرئيسية",
-          "item": "https://3zzo.com"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "EZZO SPX BOT",
-          "item": "https://3zzo.com/Options"
-        }
-      ]
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: 'https://3zzo.com' },
+        { '@type': 'ListItem', position: 2, name: 'أوبشن SPX', item: 'https://3zzo.com/Options' },
+      ],
     },
     {
-      "@type": "SoftwareApplication",
-      "name": "EZZO SPX BOT",
-      "alternateName": "بوت خيارات ايزو",
-      "url": "https://3zzo.com/Options",
-      "image": "https://3zzo.com/img/bot.webp",
-      "applicationCategory": "FinanceApplication",
-      "operatingSystem": "Telegram",
-      "description": "بوت تيليجرام يرصد مؤشر S&P 500 ويرسل إشارات CALL وPUT لعقود خيارات SPX مع سعر الدخول والهدف.",
-      "publisher": {
-        "@type": "Organization",
-        "name": "Ezzo Trading",
-        "url": "https://3zzo.com"
-      }
+      '@type': 'SoftwareApplication',
+      name: 'EZZO SPX BOT',
+      alternateName: 'بوت أوبشن ايزو',
+      url: 'https://3zzo.com/Options',
+      image: 'https://3zzo.com/img/bot.webp',
+      applicationCategory: 'FinanceApplication',
+      operatingSystem: 'Telegram',
+      inLanguage: 'ar',
+      description: DESCRIPTION,
+      publisher: { '@type': 'Organization', name: 'Ezzo Trading', url: 'https://3zzo.com' },
     },
     {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "هل أحتاج خبرة مسبقة في الخيارات؟",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "لا، البوت يشرح كل إشارة بالتفصيل مع سعر الدخول والهدف. يُنصح بقراءة هذه الصفحة أولاً لفهم المبادئ الأساسية."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "ما هو مؤشر SPX؟",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "SPX هو مؤشر S&P 500 الذي يضم أكبر 500 شركة أمريكية. خياراته هي الأكثر سيولةً في العالم."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "كيف أستلم الإشارات؟",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "انضم لقناة تيليجرام الخاصة بالبوت، وستصلك الإشارات فور نشرها مع جميع التفاصيل."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "هل الخيارات مضمونة الربح؟",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "لا. تداول الخيارات ينطوي على مخاطر عالية. هذه الإشارات للأغراض التعليمية ولا تمثل نصيحة مالية."
-          }
-        }
-      ]
-    }
-  ]
+      '@type': 'FAQPage',
+      mainEntity: FAQS.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+  ],
 };
 
 const BOT_LINK = 'https://t.me/ezzospxbot';
@@ -163,7 +135,7 @@ function OptionTypeCard({
 
 function FaqItem({ q, a }: { q: string; a: string }) {
   return (
-    <div className="rounded-2xl border border-white/5 bg-white/3 px-5 py-4 transition-all duration-300 hover:border-orange-500/10 hover:bg-white/[0.04]">
+    <div className="rounded-2xl border border-white/5 bg-white/[0.03] px-5 py-4 transition-all duration-300 hover:border-orange-500/10 hover:bg-white/[0.04]">
       <p className="font-semibold text-orange-300">{q}</p>
       <p className="mt-2 text-sm leading-7 text-gray-400">{a}</p>
     </div>
@@ -186,55 +158,50 @@ export default function OptionsPage() {
       <div className="page-shell">
 
         {/* ── Hero ─────────────────────────────────────────── */}
-        <FadeIn direction="up">
-          <div className="mb-14 text-center">
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-orange-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-orange-300">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-orange-400" />
-              EZZO SPX BOT
-            </div>
-
-            <h1 className="text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-6xl">
-              عقود{' '}
-              <span className="bg-gradient-to-r from-amber-400 via-orange-500 to-red-500 bg-clip-text text-transparent">
-                الخيارات
-              </span>
-              <br />
-              مع بوت ايزو
-            </h1>
-
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-gray-400 sm:text-lg">
-              تعلّم أساسيات عقود الخيارات واستفد من إشارات{' '}
-              <span className="font-bold text-orange-300">EZZO SPX BOT</span>{' '}
-              المباشرة على مؤشر S&P 500.
-            </p>
-
-            <div className="mt-8 flex flex-wrap justify-center gap-4">
-              <a
-                href={BOT_LINK}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-orange-500 via-orange-400 to-amber-300 px-8 py-3.5 font-bold text-black shadow-[0_15px_40px_-15px_rgba(249,115,22,0.7)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_50px_-15px_rgba(249,115,22,0.8)]"
-              >
-                <svg className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
-                </svg>
-                انضم للبوت على تيليجرام
-              </a>
-              <a
-                href="#calculator"
-                className="inline-flex items-center rounded-full border border-white/15 px-7 py-3.5 font-semibold text-gray-200 transition-all duration-300 hover:border-orange-400/40 hover:text-white"
-              >
-                حاسبة العقود 🧮
-              </a>
-              <a
-                href="#learn"
-                className="inline-flex items-center rounded-full border border-white/15 px-7 py-3.5 font-semibold text-gray-200 transition-all duration-300 hover:border-orange-400/40 hover:text-white"
-              >
-                تعلّم الخيارات أولاً ↓
-              </a>
-            </div>
+        <div className="mb-14 text-center">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-orange-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-orange-300">
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-orange-400" />
+            EZZO SPX BOT
           </div>
-        </FadeIn>
+
+          <h1 className="text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-6xl">
+            أوبشن{' '}
+            <AuroraText>SPX</AuroraText>
+            <br />
+            إشارات عقود الخيارات
+          </h1>
+
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-gray-400 sm:text-lg">
+            تعلّم أساسيات عقود الأوبشن الأمريكي واستقبل إشارات CALL وPUT على مؤشر S&P 500 من{' '}
+            <span className="font-bold text-orange-300">EZZO SPX BOT</span> على تيليجرام.
+          </p>
+
+          <div className="mt-8 flex flex-wrap justify-center gap-4">
+            <a
+              href={BOT_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-orange-500 via-orange-400 to-amber-300 px-8 py-3.5 font-bold text-black shadow-[0_15px_40px_-15px_rgba(249,115,22,0.7)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_50px_-15px_rgba(249,115,22,0.8)]"
+            >
+              <svg className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+              </svg>
+              انضم للبوت على تيليجرام
+            </a>
+            <a
+              href="#calculator"
+              className="inline-flex items-center rounded-full border border-white/15 px-7 py-3.5 font-semibold text-gray-200 transition-all duration-300 hover:border-orange-400/40 hover:text-white"
+            >
+              حاسبة العقود 🧮
+            </a>
+            <a
+              href="#learn"
+              className="inline-flex items-center rounded-full border border-white/15 px-7 py-3.5 font-semibold text-gray-200 transition-all duration-300 hover:border-orange-400/40 hover:text-white"
+            >
+              تعلّم الخيارات أولاً ↓
+            </a>
+          </div>
+        </div>
 
         {/* ── Options Calculator ────────────────────────────── */}
         <div id="calculator">
@@ -283,6 +250,30 @@ export default function OptionsPage() {
           </div>
         </FadeIn>
         </div>
+
+        {/* ── SPX guide ─────────────────────────────────────── */}
+        <section className="glass-panel mb-10 px-6 py-8 sm:px-10">
+          <h2 className="section-heading mb-6 text-center">دليل أوبشن SPX المختصر</h2>
+          <div className="grid gap-6 md:grid-cols-2">
+            {[
+              { t: 'لماذا SPX؟', d: 'عقوده على مؤشر S&P 500 مباشرة، عالية السيولة، وتُسوّى نقداً دون استلام أسهم. مضاعف العقد 100 دولار، فعقد سعره 3.20 يكلّف 320 دولاراً قبل العمولة.' },
+              { t: 'تواريخ الانتهاء و0DTE', d: 'تتوفر عقود أسبوعية (SPXW) تنتهي كل يوم تداول، ومنها عقود اليوم نفسه (0DTE). كلما اقترب الانتهاء تسارع تآكل القيمة الزمنية.' },
+              { t: 'دلتا وثيتا', d: 'الدلتا تقدّر كم يتغير سعر العقد إذا تحرك المؤشر نقطة واحدة، والثيتا تقدّر ما يخسره العقد من قيمته بمرور يوم. جرّبهما في حاسبة العقود أعلى الصفحة.' },
+              { t: 'إدارة المخاطرة', d: 'حدد مبلغ الخسارة المقبول قبل الدخول، والتزم بوقف الخسارة، ولا تدخل بمال تحتاجه. شراء الأوبشن قد ينتهي بخسارة كامل المبلغ المدفوع.' },
+            ].map((item) => (
+              <div key={item.t}>
+                <h3 className="mb-2 text-base font-bold text-orange-300">{item.t}</h3>
+                <p className="text-sm leading-8 text-gray-400">{item.d}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-6 text-center text-sm text-gray-400">
+            تبحث عن تداول الفيوتشر؟ شاهد{' '}
+            <Link href="/FuturesAndFundedAccounts" className="font-bold text-orange-300 underline-offset-4 hover:underline">
+              مقارنة شركات الحسابات الممولة
+            </Link>
+          </p>
+        </section>
 
         {/* ── Key Terms ─────────────────────────────────────── */}
         <FadeIn direction="up" delay={0.15}>
@@ -480,26 +471,9 @@ export default function OptionsPage() {
         {/* ── FAQ ───────────────────────────────────────────── */}
         <FadeIn direction="up" delay={0.25}>
           <div className="glass-panel mb-10 px-6 py-8 sm:px-10">
-            <h2 className="section-heading mb-6 text-center">أسئلة شائعة</h2>
+            <h2 className="section-heading mb-6 text-center">أسئلة شائعة عن الأوبشن</h2>
             <div className="grid gap-3 sm:grid-cols-2">
-              {[
-                {
-                  q: 'هل أحتاج خبرة مسبقة في الخيارات؟',
-                  a: 'لا، البوت يشرح كل إشارة بالتفصيل مع سعر الدخول والهدف. يُنصح بقراءة هذه الصفحة أولاً لفهم المبادئ الأساسية.',
-                },
-                {
-                  q: 'ما هو مؤشر SPX؟',
-                  a: 'SPX هو مؤشر S&P 500 الذي يضم أكبر 500 شركة أمريكية. خياراته هي الأكثر سيولةً في العالم.',
-                },
-                {
-                  q: 'كيف أستلم الإشارات؟',
-                  a: 'انضم لقناة تيليجرام الخاصة بالبوت، وستصلك الإشارات فور نشرها مع جميع التفاصيل.',
-                },
-                {
-                  q: 'هل الخيارات مضمونة الربح؟',
-                  a: 'لا. تداول الخيارات ينطوي على مخاطر عالية. هذه الإشارات للأغراض التعليمية ولا تمثل نصيحة مالية.',
-                },
-              ].map((faq) => (
+              {FAQS.map((faq) => (
                 <FaqItem key={faq.q} {...faq} />
               ))}
             </div>

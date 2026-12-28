@@ -122,39 +122,24 @@
     line-height: 1.8;
   }
 
-  /* ── Glass panel — warm Claude aesthetic ── */
+  /* ── Panels and cards ── */
   .glass-panel {
     @apply relative rounded-3xl;
-    border: 1px solid rgba(212, 132, 90, 0.1);
-    background: rgba(22, 18, 14, 0.6);
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-    box-shadow:
-      0 30px 70px rgba(0, 0, 0, 0.4),
-      inset 0 1px 0 rgba(240, 235, 228, 0.05),
-      inset 0 -1px 0 rgba(0, 0, 0, 0.12),
-      0 0 80px -20px rgba(212, 132, 90, 0.05);
+    border: 1px solid rgba(240, 235, 228, 0.08);
+    background: linear-gradient(180deg, rgba(240, 235, 228, 0.035), rgba(240, 235, 228, 0.012));
+    box-shadow: inset 0 1px 0 rgba(240, 235, 228, 0.05);
   }
 
-  /* ── Gradient card — warm hover ── */
   .gradient-card {
-    @apply relative overflow-hidden rounded-3xl;
-    border: 1px solid rgba(240, 235, 228, 0.055);
-    background: rgba(22, 18, 14, 0.45);
-    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.45s ease, background 0.4s ease;
-    box-shadow:
-      0 8px 30px -8px rgba(0, 0, 0, 0.5),
-      inset 0 1px 0 rgba(240, 235, 228, 0.03);
+    @apply relative overflow-hidden rounded-2xl;
+    border: 1px solid rgba(240, 235, 228, 0.08);
+    background: #14110e;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
   }
 
   .gradient-card:hover {
-    transform: translateY(-7px);
-    background: rgba(26, 21, 16, 0.7);
-    border-color: rgba(212, 132, 90, 0.2);
-    box-shadow:
-      0 32px 64px -12px rgba(0, 0, 0, 0.6),
-      0 0 40px -10px rgba(212, 132, 90, 0.1),
-      inset 0 1px 0 rgba(240, 235, 228, 0.06);
+    border-color: rgba(212, 132, 90, 0.35);
+    box-shadow: 0 20px 45px -25px rgba(212, 132, 90, 0.45);
   }
 
   .surface-card {
@@ -248,228 +233,14 @@
   opacity: 0.7;
 }
 
-/* ========== LOADING SCREEN ANIMATIONS ========== */
-.loading-screen {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2rem;
-  background: linear-gradient(135deg, #0d0b09 0%, #110e0b 50%, #0d0b09 100%);
-  will-change: opacity, transform;
-  content-visibility: auto;
-}
-
-.loading-screen-exit {
-  animation: loading-exit 0.6s ease-out forwards;
-}
-
-.loading-logo-wrapper {
-  position: relative;
-  width: 200px;
-  height: 200px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.loading-ring {
-  position: absolute;
-  inset: 0;
-  will-change: transform;
-}
-
-.loading-ring-svg {
-  width: 100%;
-  height: 100%;
-}
-
-.loading-ring-outer {
-  animation: ring-rotate 3s linear infinite;
-}
-
-.loading-ring-inner {
-  animation: ring-rotate-reverse 2.5s linear infinite;
-}
-
-.loading-logo-container {
-  position: relative;
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.loading-logo-circle {
-  width: 100px;
-  height: 100px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #1a1510 0%, #0d0b09 100%);
-  border: 2px solid transparent;
-  background-image: linear-gradient(#0d0b09, #0d0b09), linear-gradient(135deg, #d4845a, #c9a84c, #d4845a);
-  background-origin: border-box;
-  background-clip: padding-box, border-box;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow:
-    0 0 30px rgba(212, 132, 90, 0.25),
-    0 0 60px rgba(212, 132, 90, 0.08),
-    inset 0 0 20px rgba(212, 132, 90, 0.08);
-  animation: logo-float 2s ease-in-out infinite;
-}
-
-.loading-logo {
-  width: 60px;
-  height: 60px;
-  object-fit: contain;
-  border-radius: 50%;
-  filter: drop-shadow(0 0 10px rgba(212, 132, 90, 0.35));
-}
-
-.loading-logo-glow {
-  position: absolute;
-  width: 140px;
-  height: 140px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(212, 132, 90, 0.35) 0%, rgba(201, 168, 76, 0.12) 50%, transparent 70%);
-  animation: glow-pulse 2s ease-in-out infinite;
-  will-change: transform, opacity;
-  z-index: 1;
-}
-
-.loading-text-container {
-  display: flex;
-  justify-content: center;
-  margin-top: 1rem;
-}
-
-.loading-domain {
-  font-family: var(--font-almarai), 'Almarai', sans-serif;
-  font-size: 2.5rem;
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  display: inline-flex;
-  align-items: baseline;
-  animation: domain-reveal 0.8s ease-out forwards;
-  opacity: 0;
-  animation-delay: 0.5s;
-}
-
-.loading-number {
-  color: #f0ebe4;
-  text-shadow:
-    0 0 15px rgba(240, 235, 228, 0.35),
-    0 0 30px rgba(212, 132, 90, 0.18),
-    0 2px 8px rgba(0, 0, 0, 0.3);
-}
-
-.loading-rest {
-  background: linear-gradient(135deg, #d4845a 0%, #e8956a 50%, #c9a84c 100%);
-  background-size: 200% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: text-gradient 3s ease-in-out infinite;
-}
-
-@keyframes domain-reveal {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.loading-text {
-  font-size: 2.2rem;
-  font-weight: 800;
-  background: linear-gradient(90deg, #c9a84c, #d4845a, #e8956a, #c9a84c);
-  background-size: 300% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  letter-spacing: 0.15em;
-  animation: text-gradient 3s ease-in-out infinite;
-}
-
-.loading-char {
-  display: inline-block;
-  opacity: 0;
-  transform: translateY(25px) scale(0.8);
-  animation: char-reveal 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  will-change: opacity, transform;
-}
-
-.loading-bar-container {
-  width: 180px;
-  height: 3px;
-  background: rgba(240, 235, 228, 0.06);
-  border-radius: 3px;
-  overflow: hidden;
-  margin-top: 0.5rem;
-}
-
-.loading-bar {
-  height: 100%;
-  width: 0;
-  background: linear-gradient(90deg, #d4845a, #c9a84c, #d4845a);
-  background-size: 200% 100%;
-  border-radius: 3px;
-  animation: loading-bar 2.5s ease-out forwards, loading-bar-shimmer 1.5s linear infinite;
-  will-change: width;
-}
-
-/* Keyframes */
-@keyframes ring-rotate {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
-}
-
-@keyframes ring-rotate-reverse {
-  0% { transform: rotate(360deg); }
-  100% { transform: rotate(0deg); }
-}
-
-@keyframes logo-float {
-  0%, 100% { transform: translateY(0) scale(1); }
-  50% { transform: translateY(-8px) scale(1.05); }
-}
-
 @keyframes glow-pulse {
   0%, 100% { opacity: 0.45; transform: scale(1); }
   50% { opacity: 0.9; transform: scale(1.18); }
 }
 
-@keyframes char-reveal {
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
 @keyframes text-gradient {
   0%, 100% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
-}
-
-@keyframes loading-bar {
-  0% { width: 0; }
-  100% { width: 100%; }
-}
-
-@keyframes loading-bar-shimmer {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
-}
-
-@keyframes loading-exit {
-  0% { opacity: 1; transform: scale(1); }
-  100% { opacity: 0; transform: scale(1.1); visibility: hidden; }
 }
 
 /* ========== MOTION & TEXTURE (nothing is dead still) ========== */
@@ -526,23 +297,6 @@
   pointer-events: none;
 }
 .btn-primary:hover::after { transform: translateX(120%); }
-
-/* Card edge light that wakes up on hover */
-.gradient-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(135deg, rgba(240, 176, 122, 0.55), transparent 40%, transparent 60%, rgba(201, 168, 76, 0.4));
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0;
-  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-  pointer-events: none;
-}
-.gradient-card:hover::before { opacity: 1; }
 
 /* Gradient headline that breathes */
 .animate-gradient-text { animation: text-gradient 6s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
@@ -674,7 +428,5 @@
 .chip3d-sub { font-size: 10.5px; font-weight: 600; color: #9a8a7e; margin-top: 3px; }
 @keyframes chip-float { 0%, 100% { transform: translateY(0) rotateZ(-1deg); } 50% { transform: translateY(-12px) rotateZ(1deg); } }
 
-/* depth for every card/panel on every page */
-.gradient-card, .glass-panel { transform-style: preserve-3d; }
-.gradient-card:hover { transform: none; } /* tilt is handled by Tilt3D; avoid fighting it */
+/* tilt is handled by Tilt3D; avoid fighting it */
 @media (prefers-reduced-motion: reduce) { .chip3d, .site-scene .scene-floor-plane { animation: none !important; } }

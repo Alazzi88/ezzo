@@ -1,9 +1,10 @@
 'use client';
 
 import { useState } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
-import { Tilt3D } from '@/components/animations/Tilt3D';
+import { LogoPlate } from '@/components/LogoPlate';
+import { MagicCard } from '@/components/magicui/magic-card';
+import { BorderBeam } from '@/components/magicui/border-beam';
 
 type Plan = {
   name: string;
@@ -11,6 +12,10 @@ type Plan = {
   profit: string;
   maxLoss?: string;
   contracts?: string;
+  dailyStop?: boolean;
+  instant?: boolean;
+  isNew?: boolean;
+  hasActivationFee?: boolean;
 };
 
 type Rules = {
@@ -33,6 +38,7 @@ type Monogram = {
 export type Company = {
   name: string;
   logo?: string;
+  logoBg?: string;
   monogram?: Monogram;
   url: string;
   country: string;
@@ -40,6 +46,12 @@ export type Company = {
   yearsInOperation?: string;
   maxAllocation: string;
   keyStats: string[];
+  newAccounts?: string[];
+  activationFeeValue: number;
+  /** حصة المتداول (0–1) فوق آخر شريحة */
+  splitRate: number;
+  splitTiers?: { upTo: number; rate: number }[];
+  splitNote?: string;
   plans: Plan[];
   summary: string;
   rules: Rules;
@@ -56,60 +68,23 @@ const RULE_ITEMS: { key: keyof Rules; label: string; icon: string }[] = [
   { key: 'nextStep', label: 'الخطوة التالية بعد الاجتياز', icon: '🚀' },
 ];
 
-function LogoBadge({ company, size }: { company: Company; size: number }) {
-  if (company.logo) {
-    return (
-      <div
-        className="flex flex-shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-white shadow-inner"
-        style={{ width: size, height: size }}
-      >
-        <Image
-          src={company.logo}
-          alt={`شعار ${company.name}`}
-          width={size}
-          height={size}
-          className="h-full w-full object-contain"
-        />
-      </div>
-    );
-  }
-  return (
-    <div
-      className="flex flex-shrink-0 items-center justify-center rounded-2xl font-extrabold text-white shadow-lg ring-1 ring-white/15"
-      style={{
-        width: size,
-        height: size,
-        fontSize: size * 0.28,
-        background: `linear-gradient(135deg, ${company.monogram?.from}, ${company.monogram?.to})`,
-      }}
-    >
-      {company.monogram?.text}
-    </div>
-  );
-}
-
 export function CompanyCard({ company }: { company: Company }) {
   const [open, setOpen] = useState(false);
 
   return (
-    <Tilt3D max={4} scale={1.008} disabled={open} className="h-full">
-    <div
-      className={`group relative flex h-full flex-col overflow-hidden rounded-[26px] border transition-all duration-300 ${
-        open
-          ? 'border-orange-500/50 bg-gradient-to-b from-orange-500/[0.08] via-white/[0.02] to-transparent shadow-[0_0_0_1px_rgba(249,115,22,0.12),0_25px_60px_-30px_rgba(249,115,22,0.45)]'
-          : 'border-white/8 bg-white/[0.025] hover:-translate-y-0.5 hover:border-orange-500/25 hover:bg-white/[0.04] hover:shadow-[0_20px_45px_-30px_rgba(249,115,22,0.35)]'
-      }`}
-    >
-      {/* Glow accent line */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-orange-400/60 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+    <MagicCard className="h-full">
+    <div className="relative flex h-full flex-col overflow-hidden rounded-[inherit]">
+      {company.newAccounts && <BorderBeam duration={10} />}
 
       {/* Header */}
-      <div className="flex items-start gap-3.5 px-5 pt-5">
-        <LogoBadge company={company} size={56} />
-
+      {company.logo && <LogoPlate src={company.logo} name={company.name} bg={company.logoBg} className="mx-5 mt-5 h-20" />}
+      <div className="flex items-start gap-3.5 px-5 pt-4">
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
-            <p className="truncate text-[15px] font-extrabold text-white">{company.name}</p>
+            <h3 className="truncate text-[15px] font-extrabold text-white">{company.name}</h3>
+            {company.newAccounts && (
+              <span className="flex-shrink-0 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[9.5px] font-bold text-emerald-300">جديد</span>
+            )}
           </div>
           <p className="mt-0.5 text-[11px] text-gray-500">
             {company.countryFlag} {company.country}
@@ -137,19 +112,25 @@ export function CompanyCard({ company }: { company: Company }) {
 
       <p className="mt-3.5 px-5 text-[12.5px] leading-6 text-gray-500">{company.summary}</p>
 
+      {company.newAccounts && (
+        <p className="mt-2 px-5 text-[11.5px] leading-5 text-emerald-300/90">
+          الجديد: {company.newAccounts.join(' · ')}
+        </p>
+      )}
+
       {/* Quick-glance strip: always visible, no need to expand */}
-      <div className="mt-4 grid grid-cols-3 gap-px overflow-hidden rounded-2xl border border-white/8 bg-white/8 mx-5 w-[calc(100%-2.5rem)]">
-        <div className="bg-[#0c0c0e] px-2.5 py-2.5 text-center">
+      <div className="mt-4 grid grid-cols-3 gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.08] mx-5 w-[calc(100%-2.5rem)]">
+        <div className="bg-[#0f0c0a] px-2.5 py-2.5 text-center">
           <p className="text-[9.5px] text-gray-500">تقاسم الأرباح</p>
-          <p className="mt-0.5 truncate text-[11.5px] font-bold text-white">{company.rules.profitSplit ?? '—'}</p>
+          <p className="mt-0.5 line-clamp-2 text-[11px] font-bold text-white">{company.rules.profitSplit ?? '—'}</p>
         </div>
-        <div className="bg-[#0c0c0e] px-2.5 py-2.5 text-center">
+        <div className="bg-[#0f0c0a] px-2.5 py-2.5 text-center">
           <p className="text-[9.5px] text-gray-500">رسوم التفعيل</p>
-          <p className="mt-0.5 truncate text-[11.5px] font-bold text-white">{company.rules.activationFee ?? 'لا توجد'}</p>
+          <p className="mt-0.5 line-clamp-2 text-[11px] font-bold text-white">{company.rules.activationFee ?? 'لا توجد'}</p>
         </div>
-        <div className="bg-[#0c0c0e] px-2.5 py-2.5 text-center">
+        <div className="bg-[#0f0c0a] px-2.5 py-2.5 text-center">
           <p className="text-[9.5px] text-gray-500">مدة السحب</p>
-          <p className="mt-0.5 truncate text-[11.5px] font-bold text-white">{company.rules.payoutTime.split('،')[0].split('—')[0].slice(0, 18)}</p>
+          <p className="mt-0.5 line-clamp-2 text-[11px] font-bold text-white">{company.rules.payoutTime.split('،')[0].split('—')[0].slice(0, 18)}</p>
         </div>
       </div>
 
@@ -168,7 +149,7 @@ export function CompanyCard({ company }: { company: Company }) {
       </button>
 
       {open && (
-        <div className="border-t border-white/8 bg-black/20 px-5 pb-6 pt-5 text-right">
+        <div className="border-t border-white/[0.08] bg-black/20 px-5 pb-6 pt-5 text-right">
           {/* Rules grid */}
           <p className="mb-2.5 text-[10.5px] font-bold uppercase tracking-wider text-gray-500">قواعد الحساب كاملة</p>
           <div className="mb-6 grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -181,7 +162,7 @@ export function CompanyCard({ company }: { company: Company }) {
                   className={`rounded-xl border px-3 py-3 transition-colors hover:border-orange-500/20 ${
                     key === 'nextStep'
                       ? 'col-span-2 border-orange-500/15 bg-orange-500/[0.05] sm:col-span-3'
-                      : 'border-white/8 bg-black/30'
+                      : 'border-white/[0.08] bg-black/30'
                   }`}
                 >
                   <div className="mb-1.5 flex items-center gap-1.5">
@@ -210,19 +191,20 @@ export function CompanyCard({ company }: { company: Company }) {
               <tbody>
                 {company.plans.map((plan) => (
                   <tr key={plan.name} className="rounded-xl bg-black/30">
-                    <td className="whitespace-nowrap rounded-r-xl border-y border-r border-white/8 px-3 py-2.5 text-[11px] font-bold text-orange-300">
+                    <td className="whitespace-nowrap rounded-r-xl border-y border-r border-white/[0.08] px-3 py-2.5 text-[11px] font-bold text-orange-300">
                       {plan.name}
+                      {plan.isNew && <span className="mr-1.5 text-[9px] text-emerald-300">جديد</span>}
                     </td>
-                    <td className="whitespace-nowrap border-y border-white/8 px-3 py-2.5 text-[11px] font-semibold text-white">
+                    <td className="whitespace-nowrap border-y border-white/[0.08] px-3 py-2.5 text-[11px] font-semibold text-white">
                       {plan.price}
                     </td>
-                    <td className="whitespace-nowrap border-y border-white/8 px-3 py-2.5 text-[11px] text-gray-300">
+                    <td className="whitespace-nowrap border-y border-white/[0.08] px-3 py-2.5 text-[11px] text-gray-300">
                       {plan.profit}
                     </td>
-                    <td className="whitespace-nowrap border-y border-white/8 px-3 py-2.5 text-[11px] text-gray-300">
+                    <td className="whitespace-nowrap border-y border-white/[0.08] px-3 py-2.5 text-[11px] text-gray-300">
                       {plan.maxLoss ?? '—'}
                     </td>
-                    <td className="whitespace-nowrap rounded-l-xl border-y border-l border-white/8 px-3 py-2.5 text-[11px] text-gray-300">
+                    <td className="whitespace-nowrap rounded-l-xl border-y border-l border-white/[0.08] px-3 py-2.5 text-[11px] text-gray-300">
                       {plan.contracts ?? '—'}
                     </td>
                   </tr>
@@ -247,6 +229,6 @@ export function CompanyCard({ company }: { company: Company }) {
         </div>
       )}
     </div>
-    </Tilt3D>
+    </MagicCard>
   );
 }

@@ -81,14 +81,14 @@ export default function Header() {
         </Link>
 
         {/* Desktop nav */}
-        <div className="hidden items-center gap-1.5 lg:flex">
+        <div className="hidden items-center gap-0.5 whitespace-nowrap lg:flex xl:gap-1.5">
           {navigation.map((item) => {
             const isActive = pathname === item.href
             return (
               <div key={item.href}>
                 {item.highlight ? (
                   <Link href={item.href} prefetch={false}
-                    className="relative flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-bold transition-all duration-300 hover:-translate-y-0.5 active:scale-95"
+                    className="relative flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[13px] font-bold xl:px-4 xl:text-sm transition-all duration-300 hover:-translate-y-0.5 active:scale-95"
                     style={{
                       background: 'linear-gradient(135deg, #d4845a 0%, #c9a84c 100%)',
                       color: '#0d0b09',
@@ -100,7 +100,7 @@ export default function Header() {
                   </Link>
                 ) : (
                   <Link href={item.href} prefetch={false}
-                    className="relative rounded-full px-3.5 py-1.5 text-sm font-semibold transition-colors duration-300 group overflow-hidden block"
+                    className="relative rounded-full px-2.5 py-1.5 text-[13px] font-semibold xl:px-3.5 xl:text-sm transition-colors duration-300 group overflow-hidden block"
                     style={{ color: isActive ? '#f0ebe4' : '#b8a89a' }}
                     onMouseEnter={(e) => { if (!isActive) (e.currentTarget as HTMLElement).style.color = '#f0ebe4' }}
                     onMouseLeave={(e) => { if (!isActive) (e.currentTarget as HTMLElement).style.color = '#b8a89a' }}

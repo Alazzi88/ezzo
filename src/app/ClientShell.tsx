@@ -3,6 +3,7 @@
 import "./globals.css";
 import ScrollToTop from "@/components/ScrollToTop";
 import StoreFloat from "@/components/StoreFloat";
+import OfferBar from "@/components/OfferBar";
 import Header from "@/components/header";
 import { Providers } from "@/app/providers";
 import dynamic from "next/dynamic";
@@ -41,6 +42,7 @@ export default function ClientShell({ children }: { children: React.ReactNode })
               <Providers>
                 <Header />
                 <main className="relative z-10 flex-grow pt-24 sm:pt-28 pb-24">
+                  <OfferBar />
                   <PageTransition>{children}</PageTransition>
                 </main>
                 <Footer />

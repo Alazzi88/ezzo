@@ -1,8 +1,8 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useState } from 'react';
 import { OFFER, PLANS, STORE_URL, type PlanKey } from '@/data/store';
+import { offerClock, useOfferLeft } from './useOfferLeft';
 import { MagicCard } from './magicui/magic-card';
 import { BorderBeam } from './magicui/border-beam';
 import { FadeIn } from './animations/MotionComponents';
@@ -12,20 +12,9 @@ const money = (n: number) => n.toLocaleString('en-US', { minimumFractionDigits: 
 export default function StorePlans({ only, className = 'mt-24', asPage = false }: { only?: PlanKey[]; className?: string; asPage?: boolean }) {
   const Heading = asPage ? 'h1' : 'h2';
   // يُحسب في المتصفح حتى لا يبقى العرض ظاهراً في صفحة مبنية مسبقاً بعد انتهائه.
-  const [left, setLeft] = useState(0); // ثوانٍ باقية على نهاية العرض
-  useEffect(() => {
-    const tick = () => setLeft(Math.max(0, Math.ceil((Date.parse(OFFER.endsAt) - Date.now()) / 1000)));
-    tick();
-    const id = setInterval(tick, 1000);
-    return () => clearInterval(id);
-  }, []);
+  const left = useOfferLeft();
   const offer = left > 0; // عند الصفر ترجع الأسعار العادية بدون تحديث الصفحة
-  const clock = [
-    { label: 'يوم', value: Math.floor(left / 86400) },
-    { label: 'ساعة', value: Math.floor(left / 3600) % 24 },
-    { label: 'دقيقة', value: Math.floor(left / 60) % 60 },
-    { label: 'ثانية', value: left % 60 },
-  ];
+  const clock = offerClock(left);
 
   const plans = only ? PLANS.filter((p) => only.includes(p.key)) : PLANS;
 

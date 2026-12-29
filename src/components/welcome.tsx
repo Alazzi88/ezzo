@@ -13,6 +13,7 @@ import { AuroraText } from './magicui/aurora-text';
 import { RetroGrid } from './magicui/retro-grid';
 import { futuresCompanies } from '@/data/futuresCompanies';
 import { LogoPlate } from './LogoPlate';
+import StorePlans from './StorePlans';
 
 // Lazy load heavy components
 const Advertisement = dynamic(() => import('./Advertisement'), { ssr: false });
@@ -36,7 +37,7 @@ const SERVICES = [
     wide: true,
   },
   {
-    img: '/img/ezzoind.webp',
+    img: '/img/pro/indicator_art.jpg',
     tag: 'فيوتشر',
     title: 'استراتيجية ايزو',
     description: 'نقاط دخول وخروج محسوبة مع تنبيهات لحظية على TradingView.',
@@ -99,7 +100,10 @@ const Welcome: React.FC = () => (
       </p>
 
       <div className="mt-9 flex flex-col items-center gap-4 sm:flex-row">
-        <ShimmerButton href="/Options">إشارات أوبشن SPX</ShimmerButton>
+        <ShimmerButton href="/Pricing">الأسعار والاشتراكات</ShimmerButton>
+        <Link href="/Options" prefetch={false} className="btn-ghost px-8 py-4 text-sm">
+          إشارات أوبشن SPX
+        </Link>
         <Link href="/FuturesAndFundedAccounts" prefetch={false} className="btn-ghost px-8 py-4 text-sm">
           قارن الحسابات الممولة
         </Link>
@@ -117,6 +121,8 @@ const Welcome: React.FC = () => (
         ))}
       </dl>
     </section>
+
+    <StorePlans className="mt-20" />
 
     {/* ── Companies marquee ── */}
     <section aria-label="شركات الحسابات الممولة" className="page-shell mt-16">

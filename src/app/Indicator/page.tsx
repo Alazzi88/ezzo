@@ -4,6 +4,7 @@ import Link from 'next/link';
 import FAQs from '@/components/FAQs';
 import { VideoCard } from './VideoCard';
 import FuturesIndicatorPreview from './FuturesIndicatorPreview';
+import StorePlans from '@/components/StorePlans';
 import { FadeIn, StaggerContainer, StaggerItem } from '@/components/animations/MotionComponents';
 
 export const metadata: Metadata = {
@@ -268,12 +269,10 @@ const Indicator: React.FC = () => (
         <div className="mt-12 text-center">
           <p className="mb-4 text-xs font-bold uppercase tracking-wider text-gray-500">اشترك الآن للحصول على الاستراتيجية</p>
           <Link
-            href="https://3zzo.aryaf.sa/"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#plans"
             className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-orange-500 via-orange-400 to-amber-300 px-10 py-4 text-base font-bold text-black shadow-[0_15px_40px_-15px_rgba(249,115,22,0.6)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_50px_-15px_rgba(249,115,22,0.8)] active:scale-98"
           >
-            اشترك من المتجر الرسمي ↗
+            اختر اشتراكك ↓
           </Link>
         </div>
       </FadeIn>
@@ -377,6 +376,8 @@ const Indicator: React.FC = () => (
       </FadeIn>
     </section>
     )}
+
+    <StorePlans only={['indicator', 'bundle']} className="mt-16" />
 
     <section className="page-shell mt-20">
       <FadeIn direction="up" className="glass-panel px-6 py-12 sm:px-10 sm:py-16 text-center">

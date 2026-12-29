@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { FadeIn, ScaleIn, StaggerContainer, StaggerItem, HoverCard } from '@/components/animations/MotionComponents';
 import OptionsCalculator from './Calculator';
+import StorePlans from '@/components/StorePlans';
 
 const TITLE = 'أوبشن SPX: توصيات وإشارات عقود الخيارات على تيليجرام';
 const DESCRIPTION =
@@ -202,6 +203,8 @@ export default function OptionsPage() {
             </a>
           </div>
         </div>
+
+        <StorePlans only={['bot', 'bundle']} className="!px-0 mb-14" />
 
         {/* ── Options Calculator ────────────────────────────── */}
         <div id="calculator">

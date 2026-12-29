@@ -9,12 +9,12 @@ import { m } from 'framer-motion'
 
 const navigation = [
   { name: 'الرئيسية', href: '/' },
-  { name: 'الفيوتشر والحسابات الممولة', href: '/FuturesAndFundedAccounts' },
-  { name: 'استراتيجتنا بالتداول', href: '/Indicator' },
-  { name: 'بوت الخيارات', href: '/Options', highlight: true },
+  { name: 'الأسعار والعروض', href: '/Pricing', highlight: true },
+  { name: 'بوت الخيارات', href: '/Options' },
+  { name: 'استراتيجية ايزو', href: '/Indicator' },
+  { name: 'الحسابات الممولة', href: '/FuturesAndFundedAccounts' },
   { name: 'روابطنا', href: '/links' },
   { name: 'الدعم', href: '/Support' },
-  { name: 'سياسة الخصوصية', href: '/PrivacyPolicy' },
 ]
 
 export default function Header() {

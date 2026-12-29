@@ -14,6 +14,7 @@ const socialLinks = [
 
 const navigationLinks = [
   { label: 'الرئيسية', href: '/' },
+  { label: 'الأسعار والعروض', href: '/Pricing' },
   { label: 'الفيوتشر والحسابات الممولة', href: '/FuturesAndFundedAccounts' },
   { label: 'استراتيجتنا بالتداول', href: '/Indicator' },
   { label: 'الدعم الفني', href: '/Support' },

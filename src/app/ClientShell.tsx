@@ -2,6 +2,7 @@
 
 import "./globals.css";
 import ScrollToTop from "@/components/ScrollToTop";
+import StoreFloat from "@/components/StoreFloat";
 import Header from "@/components/header";
 import { Providers } from "@/app/providers";
 import dynamic from "next/dynamic";
@@ -46,6 +47,7 @@ export default function ClientShell({ children }: { children: React.ReactNode })
               </Providers>
 
               <ScrollToTop />
+              <StoreFloat />
               <CookieConsent />
             </div>
           </MotionConfig>

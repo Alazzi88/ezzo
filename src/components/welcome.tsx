@@ -78,16 +78,28 @@ const Welcome: React.FC = () => (
   <div className="relative isolate pb-10">
     {/* ── Hero ── */}
     <section className="page-shell flex flex-col items-center pt-8 text-center sm:pt-14">
-      <a
-        href="https://t.me/ezzo_trading"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="relative mb-8 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-5 py-2 text-xs font-bold text-[#c8bfb6] transition-colors hover:text-white"
-      >
-        <BorderBeam size={60} duration={5} />
-        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
-        قناة <span className="ezzo-text">Ezzo</span> على تيليجرام ←
-      </a>
+      <div className="mb-8 flex flex-wrap items-center justify-center gap-3">
+        <a
+          href="https://t.me/ezzo_trading"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="relative inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-5 py-2 text-xs font-bold text-[#c8bfb6] transition-colors hover:text-white"
+        >
+          <BorderBeam size={60} duration={5} />
+          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
+          قناة <span className="ezzo-text">Ezzo</span> على تيليجرام ←
+        </a>
+        <a
+          href="https://www.snapchat.com/add/ezzo.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="relative inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-5 py-2 text-xs font-bold text-[#c8bfb6] transition-colors hover:text-white"
+        >
+          <BorderBeam size={60} duration={5} delay={2} />
+          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-yellow-300" />
+          سناب <span className="ezzo-text">Ezzo</span> ←
+        </a>
+      </div>
 
       <h1 className="text-5xl font-black leading-[1.15] text-[#f0ebe4] md:text-7xl lg:text-[5.5rem]">
         <AuroraText>تداول بذكاء</AuroraText>

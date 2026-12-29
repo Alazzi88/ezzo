@@ -30,7 +30,7 @@ export default function StorePlans({ only, className = 'mt-24', asPage = false }
             <p className="inline-flex rounded-full border border-orange-500/30 bg-orange-500/10 px-4 py-1.5 text-xs font-bold text-orange-300">
               خصم ٣٠٪ على كل المنتجات ينتهي خلال
             </p>
-            <div role="timer" aria-label={`ينتهي العرض ${OFFER.endsLabel}`} className="flex gap-2 sm:gap-3">
+            <div role="timer" dir="ltr" aria-label={`ينتهي العرض ${OFFER.endsLabel}`} className="flex gap-2 sm:gap-3">
               {clock.map(({ label, value }) => (
                 <div key={label} className="w-[4.5rem] rounded-2xl border border-orange-500/25 bg-[#14110e] py-3 text-center sm:w-20">
                   <span className="block text-2xl font-black tabular-nums text-[#f0ebe4] sm:text-3xl">{String(value).padStart(2, '0')}</span>

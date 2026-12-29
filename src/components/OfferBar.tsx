@@ -19,9 +19,9 @@ export default function OfferBar() {
         className="mx-auto flex w-fit flex-wrap items-center justify-center gap-x-4 gap-y-2 rounded-3xl border border-orange-500/30 bg-[#14110e] px-5 py-2.5 transition-colors hover:border-orange-500/60"
       >
         <span className="text-xs font-bold text-orange-300 sm:text-sm">خصم ٣٠٪ ينتهي خلال</span>
-        <span role="timer" className="flex gap-2 text-xs font-bold text-[#9a8a7e]">
+        <span role="timer" dir="ltr" className="flex gap-2 text-xs font-bold text-[#9a8a7e]">
           {offerClock(left).map(({ label, value }) => (
-            <span key={label}>
+            <span key={label} dir="rtl">
               <b className="text-base font-black tabular-nums text-[#f0ebe4]">{String(value).padStart(2, '0')}</b> {label}
             </span>
           ))}
